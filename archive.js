@@ -59,6 +59,17 @@
     }
     return '';
   }
+  function fetchAllDates(catId){
+    var acc=[];
+    function step(n){
+      return fetch(api+'/posts?categories='+catId+'&per_page=100&page='+n+'&_fields=date',{credentials:'same-origin'}).then(function(r){
+        if(!r.ok) throw new Error('dates fetch failed');
+        var tp=parseInt(r.headers.get('X-WP-TotalPages')||'1',10)||1;
+        return r.json().then(function(posts){ acc=acc.concat(posts||[]); return n<tp?step(n+1):acc; });
+      });
+    }
+    return step(1);
+  }
   function loadPage(){
     if(state.loading||state.done) return;
     state.loading=true; var id=state.req; var pageNo=state.page;
@@ -95,17 +106,14 @@
   }
   function maybeLoad(){
     if(!sentinel||state.loading||state.done) return;
-    if(sentinel.getBoundingClientRect().top<=window.innerHeight+120) loadPage();
+    if(sentinel.getBoundingClientRect().top<=window.innerHeight+800) loadPage();
   }
   window.addEventListener('scroll',maybeLoad,{passive:true});
+  window.addEventListener('resize',maybeLoad,{passive:true});
   fetch(api+'/categories?slug='+encodeURIComponent(category)+'&_fields=id,slug',{credentials:'same-origin'}).then(function(r){ return r.json(); }).then(function(cats){
     if(!cats||!cats.length) throw new Error('category missing');
     state.catId=cats[0].id;
-    fetch(api+'/posts?categories='+state.catId+'&per_page=100&_fields=date',{credentials:'same-origin'}).then(function(r){
-      var total=parseInt(r.headers.get('X-WP-Total')||'0',10);
-      if(total&&countEl) countEl.textContent=total.toLocaleString('en-US');
-      return r.json();
-    }).then(buildMonths).then(function(applied){
+    fetchAllDates(state.catId).then(buildMonths).then(function(applied){
       if(applied){ state.month=applied; resetList(); } else loadPage();
     }).catch(function(){ loadPage(); });
   }).catch(function(){ setStatus('Could not load posts. Use the WordPress archive link below.'); });

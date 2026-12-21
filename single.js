@@ -18,13 +18,23 @@
         .then(function(list){ var c=(list||[])[0]||{id:cats[0],slug:'blog'}; c.date=post.date||''; return c; });
     })
     .then(function(cat){
+      function fetchAllDates(catId){
+        var acc=[];
+        function step(n){
+          return fetch(api+'/posts?categories='+catId+'&per_page=100&page='+n+'&_fields=date',{credentials:'same-origin'}).then(function(r){
+            if(!r.ok) throw new Error('dates fetch failed');
+            var tp=parseInt(r.headers.get('X-WP-TotalPages')||'1',10)||1;
+            return r.json().then(function(posts){ acc=acc.concat(posts||[]); return n<tp?step(n+1):acc; });
+          });
+        }
+        return step(1);
+      }
       var isNote=cat.slug==='note';
-      var page=isNote?'/website_d32ed8a1/note/?v=6':'/website_d32ed8a1/blog/?v=6';
+      var page=isNote?'/website_d32ed8a1/note/?v=7':'/website_d32ed8a1/blog/?v=7';
       var active=document.querySelector('.lp-nav__links a[href^="'+(isNote?'/website_d32ed8a1/note/':'/website_d32ed8a1/blog/')+'"]');
       if(active) active.setAttribute('aria-current','page');
       var current=String(cat.date||'').slice(0,7);
-      return fetch(api+'/posts?categories='+cat.id+'&per_page=100&_fields=date',{credentials:'same-origin'})
-        .then(function(r){ return r.json(); })
+      return fetchAllDates(cat.id)
         .then(function(posts){
           var seen={}, keys=[];
           (posts||[]).forEach(function(p){ var k=String(p.date||'').slice(0,7); if(k&&!seen[k]){ seen[k]=1; keys.push(k); } });
