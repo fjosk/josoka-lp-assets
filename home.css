@@ -23,6 +23,7 @@ body.home .wp-site-blocks,body.home main,body.home .entry-content,body.home .wp-
 .lp-ops__stats dt{font-family:var(--body);font-size:12px;letter-spacing:0;text-transform:none;color:var(--muted);line-height:1.25}
 .lp-ops__stats dd{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(1.25rem,1.8vw,1.55rem);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .lp-section__head{display:flex;flex-direction:column;gap:1.4rem;margin-bottom:clamp(2.2rem,4vw,3.4rem)}
+#architecture .lp-section__head{margin-bottom:clamp(4.8rem,8.6vw,7.8rem)}
 .lp-logos{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:clamp(2.2rem,4vw,3.4rem)}
 .lp-logos__track{display:flex;width:max-content;animation:lp-marquee 48s linear infinite;will-change:transform}
 .lp-logos:hover .lp-logos__track,.lp-logos:focus-within .lp-logos__track{animation-play-state:paused}
@@ -116,16 +117,13 @@ body.home .wp-site-blocks,body.home main,body.home .entry-content,body.home .wp-
 .lp-cascade>figcaption{margin-top:.75rem;font-family:var(--body);font-size:12px;line-height:1.4;color:var(--muted)}
 .lp-cascade__card{will-change:transform,opacity}
 .lp-actions--hero{margin-top:1.6rem}
-.lp-indexlinks{display:flex;flex-wrap:wrap;gap:.75rem 1.8rem;margin-top:1.4rem;font-family:var(--body);font-size:.95rem}
-.lp-indexlinks a{display:inline-flex;align-items:center;min-height:44px;padding-bottom:.15rem;border-bottom:1px solid var(--line);transition:border-color .18s ease}
-.lp-indexlinks a:hover{border-color:var(--ink)}
 .js .lp-hero__copy.is-visible .lp-lines .lp-line>span{animation:lp-line-slide .7s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--t0,0s) + var(--i,0)*.12s)}
 .js .lp-hero__copy .lp-actions{opacity:0;animation:lp-hero-fade .45s ease .78s forwards}
 .js .lp-hero__visual .lp-ops{opacity:0}
 .js .lp-hero__copy.is-visible + .lp-hero__visual .lp-ops{animation:lp-photo-in .9s cubic-bezier(.22,1,.36,1) .08s both}
 @keyframes lp-photo-in{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:none}}
 @keyframes lp-hero-fade{from{opacity:0}to{opacity:1}}
-.js [data-proof] .lp-lines .lp-line>span{opacity:0;transform:translateX(-105%)}
+.js [data-proof] .lp-lines .lp-line>span{opacity:0;transform:translateX(-105%);transition:opacity .55s ease,transform .7s cubic-bezier(.22,1,.36,1)}
 .js [data-proof].is-visible .lp-lines .lp-line>span{animation:lp-line-slide .7s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--t0,0s) + var(--i,0)*.12s)}
 @media(min-width:901px){.lp-hero{min-height:calc(100svh - 66px);display:flex;flex-direction:column;justify-content:center}}
 @media(max-width:900px){.lp-ops{max-width:100%;min-height:0}.lp-hero__grid{grid-template-columns:minmax(0,1fr);gap:2.4rem}.lp-cascade__deck{aspect-ratio:1/.58}.lp-hero__visual{align-items:flex-start}.lp-proof__grid{grid-template-columns:minmax(0,1fr)}.lp-proof__photo{min-height:360px;height:auto;aspect-ratio:4/5}.lp-training{grid-template-columns:minmax(0,1fr)}.lp-b2b{grid-template-columns:minmax(0,1fr)}.lp-b2b__card+.lp-b2b__card{border-left:0;border-top:1px solid var(--line)}.lp-b2b__card{min-height:0}.lp-arch__flow{grid-template-columns:minmax(0,1fr);gap:0}.lp-conn{width:24px;height:54px;transform:rotate(90deg);margin:0 auto}.lp-node{min-height:0}}
