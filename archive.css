@@ -13,13 +13,13 @@ body.page-id-74,body.page-id-267{background:var(--paper)!important}
 .lp-archive-hero__unit{display:block;font-family:var(--body);font-size:.92rem;color:var(--muted);margin-top:.5rem}
 .jsk-months-toggle{display:none}
 .jsk-archive-rail .lp-rail__months{display:flex;flex-direction:column;gap:.85rem;align-items:flex-start;max-height:calc(100vh - 160px);max-height:calc(100dvh - 160px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:4px}
-.jsk-archive-rail button{appearance:none;background:none;border:0;padding:0;cursor:pointer;font:inherit;line-height:1.3;color:var(--muted);opacity:.55;display:flex;align-items:center;gap:.45rem;text-align:left;transition:opacity .2s ease,color .2s ease}
-.jsk-archive-rail button::before{content:"";width:5px;height:5px;border:1px solid currentColor;display:inline-block;flex:0 0 auto;transition:background-color .2s ease,border-color .2s ease}
-.jsk-archive-rail button:hover{opacity:.9}
-.jsk-archive-rail button.is-active{color:var(--accent);opacity:1}
-.jsk-archive-rail button.is-active::before{background:var(--accent-bright);border-color:var(--accent-bright)}
-.jsk-archive-rail button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.jsk-archive-rail button:disabled{opacity:.35;cursor:default}
+.jsk-archive-rail .lp-rail__months button{appearance:none;background:none;border:0;padding:0;cursor:pointer;font:inherit;line-height:1.3;color:var(--muted);opacity:.55;display:flex;align-items:center;gap:.45rem;text-align:left;transition:opacity .2s ease,color .2s ease}
+.jsk-archive-rail .lp-rail__months button::before{content:"";width:5px;height:5px;border:1px solid currentColor;display:inline-block;flex:0 0 auto;transition:background-color .2s ease,border-color .2s ease}
+.jsk-archive-rail .lp-rail__months button:hover{opacity:.9}
+.jsk-archive-rail .lp-rail__months button.is-active{color:var(--accent);opacity:1}
+.jsk-archive-rail .lp-rail__months button.is-active::before{background:var(--accent-bright);border-color:var(--accent-bright)}
+.jsk-archive-rail .lp-rail__months button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.jsk-archive-rail .lp-rail__months button:disabled{opacity:.35;cursor:default}
 .lp-archive-section{padding-top:1rem;padding-bottom:clamp(4rem,7vw,6rem)}
 .lp-archive{display:block;max-width:none;margin:0 auto}
 .lp-archive__side{position:sticky;top:98px}
