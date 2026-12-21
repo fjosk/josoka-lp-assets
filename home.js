@@ -78,7 +78,7 @@
     heroShownAt=Date.now(); scheduleOps();
     if(loaderBar) loaderBar.style.transform='scaleX(1)';
     if(loaderNum) loaderNum.textContent='100%';
-    if(loader){ loader.classList.add('is-done'); setTimeout(function(){ if(loader.parentNode) loader.parentNode.removeChild(loader); },450); }
+    if(loader){ loader.classList.add('is-done'); setTimeout(function(){ if(loader.parentNode) loader.parentNode.removeChild(loader); if(window.LP&&LP.refresh) LP.refresh(); },450); }
   }
   if(loader){
     var srcs=[], seen={};

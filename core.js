@@ -82,5 +82,8 @@
   }
   window.LP={root:root,reduce:reduce,clamp01:clamp01,wholeVisible:wholeVisible,onScroll:onScroll,refresh:runScroll};
   runScroll();
+  window.addEventListener('load',schedule);
+  window.addEventListener('pageshow',schedule);
+  setTimeout(schedule,350);
   loadExcerpts();
 })();
