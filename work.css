@@ -18,7 +18,7 @@ body.page-id-75{background:var(--paper)!important}
 .lp-service .lp-body{grid-area:body}
 .lp-service__fine{grid-area:fine;font-size:.86rem;line-height:1.5;color:var(--muted);margin:0;padding-top:0}
 .lp-work-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(2.6rem,5.5vw,4.6rem);margin-top:clamp(1.8rem,3vw,2.8rem)}
-.lp-work-card{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(1.4rem,3vw,2.4rem);align-items:center;min-height:0;padding:clamp(.8rem,2vw,1.4rem) 0}
+.lp-work-card{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(1.4rem,3vw,2.4rem);align-items:center;min-height:0;padding:clamp(.8rem,2vw,1.4rem) 0;overflow-x:clip}
 .lp-work-card__media{display:block;height:auto;min-height:0;overflow:hidden;border:0;position:relative;background:var(--paper)}
 .lp-work-card__media img{display:block;width:100%;height:auto;object-fit:contain;filter:grayscale(1) contrast(1.05)}
 
@@ -40,6 +40,7 @@ body.page-id-75{background:var(--paper)!important}
 .lp-work-diagram .d-desc{font-family:var(--body);font-size:13px;fill:var(--muted)}
 .lp-work-diagram .d-line{stroke:var(--accent);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:520px){.lp-client{flex-direction:column;align-items:flex-start;gap:.8rem}}
+@media(max-width:640px){.js .lp-work-card__body{transform:none!important}}
 @media(max-width:900px){.lp-work-hero__grid{grid-template-columns:minmax(0,1fr);gap:2rem}.lp-work-hero__visual{justify-content:flex-start}.lp-service{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"num title" "body body" "fine fine";min-height:0;padding-left:0;row-gap:.9rem}.lp-service__num{font-size:3rem}.lp-work-grid{grid-template-columns:minmax(0,1fr)}.lp-work-card{grid-template-columns:minmax(0,1fr);min-height:0}.lp-clients{grid-template-columns:minmax(0,1fr)}.lp-client{padding:clamp(1.1rem,2vw,1.5rem);min-height:0}}
 .js .lp-work-hero__copy.is-visible .lp-lines .lp-line>span{animation:lp-line-slide .8s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--t0,0s) + var(--i,0)*.14s)}
 .js .lp-work-hero__copy .lp-work-actions{opacity:0;animation:lp-hero-fade .45s ease .78s forwards}
@@ -50,5 +51,7 @@ body.page-id-75{background:var(--paper)!important}
 .js .lp-work-hero__visual .d-point,.js .lp-work-hero__visual .d-arrow{opacity:0}
 .js .lp-work-hero__copy.is-visible + .lp-work-hero__visual .d-point{animation:lp-point-in .55s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(.12s + var(--i,0)*.22s)}
 .js .lp-work-hero__copy.is-visible + .lp-work-hero__visual .d-arrow{animation:lp-point-in .45s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(.32s + var(--i,0)*.22s)}
+.js .lp-work-card[data-reveal]{opacity:1;transform:none;clip-path:none}
 .js .lp-work-card__media{opacity:var(--rp,0);transform:scale(var(--rps,.96))}
-@media(prefers-reduced-motion:reduce){.js .lp-work-hero__copy .lp-work-actions{opacity:1!important;animation:none!important}.js .lp-work-hero__visual .lp-frame{clip-path:none!important}.js .lp-work-hero__visual .d-point,.js .lp-work-hero__visual .d-arrow{opacity:1!important;transform:none!important}.js .lp-work-card__media{opacity:1!important;transform:none!important}}
+.js .lp-work-card__body{opacity:var(--rp,0);transform:translateX(var(--rpxr,40px))}
+@media(prefers-reduced-motion:reduce){.js .lp-work-hero__copy .lp-work-actions{opacity:1!important;animation:none!important}.js .lp-work-hero__visual .lp-frame{clip-path:none!important}.js .lp-work-hero__visual .d-point,.js .lp-work-hero__visual .d-arrow{opacity:1!important;transform:none!important}.js .lp-work-card__media,.js .lp-work-card__body{opacity:1!important;transform:none!important}}

@@ -20,6 +20,8 @@
     el.style.setProperty('--rpy',((1-p)*18).toFixed(2)+'px');
     el.style.setProperty('--rpx',((p-1)*105).toFixed(2)+'%');
     el.style.setProperty('--rps',(0.96+0.04*p).toFixed(3));
+    el.style.setProperty('--rclip',((1-p)*100).toFixed(1)+'%');
+    el.style.setProperty('--rpxr',((1-p)*40).toFixed(1)+'px');
     el.classList.toggle('is-visible',p>=1);
   }
   function scrub(){
@@ -68,7 +70,7 @@
     ]).then(function(cats){
       cats.forEach(function(arr){ (arr||[]).forEach(function(c){ catMap[c.id]=c; ids.push(c.id); }); });
       if(!ids.length) throw new Error('no categories');
-      return fetch(api+'wp/v2/posts?categories='+ids.join(',')+'&per_page=12&orderby=date&order=desc&_fields=id,date,title,excerpt,link,categories').then(function(r){ return r.json(); });
+      return fetch(api+'wp/v2/posts?categories='+ids.join(',')+'&per_page=12&orderby=date&order=desc&_embed=wp:featuredmedia&_fields=id,date,title,excerpt,link,categories,_links,_embedded').then(function(r){ return r.json(); });
     }).then(function(posts){
       if(!Array.isArray(posts)||!posts.length) return;
       var picked=[], used={};
@@ -85,6 +87,12 @@
       box.textContent='';
       picked.slice(0,3).forEach(function(p){
         var a=document.createElement('a'); a.className='lp-excerpt'; a.href=p.link||'/website_d32ed8a1/blog/';
+        var media=(p._embedded&&p._embedded['wp:featuredmedia']&&p._embedded['wp:featuredmedia'][0])||null;
+        if(media&&media.source_url){
+          var mwrap=document.createElement('span'); mwrap.className='lp-excerpt__media';
+          var img=document.createElement('img'); img.className='lp-excerpt__img'; img.src=media.source_url; img.alt=media.alt_text||cleanTxt(p.title&&p.title.rendered); img.loading='lazy'; img.decoding='async';
+          mwrap.appendChild(img); a.appendChild(mwrap);
+        }
         var meta=document.createElement('span'); meta.className='lp-excerpt__meta';
         var tag=document.createElement('span'); tag.className='lp-excerpt__tag';
         var cat=null; (p.categories||[]).some(function(id){ if(catMap[id]){ cat=catMap[id]; return true; } });
