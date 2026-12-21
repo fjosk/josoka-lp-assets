@@ -2,6 +2,12 @@
   'use strict';
   var root=document.querySelector('[data-single]'); if(!root) return;
   var monthsBox=root.querySelector('[data-single-months]');
+  var rail=monthsBox?monthsBox.closest('.lp-rail'):null;
+  var toggle=rail?rail.querySelector('.jsk-months-toggle'):null;
+  if(toggle){ toggle.addEventListener('click',function(){
+    var open=rail.classList.toggle('is-open'); toggle.setAttribute('aria-expanded',open?'true':'false');
+    var sp=toggle.querySelector('span'); if(sp) sp.textContent=open?'-':'+';
+  }); }
   var postId=(document.body.className.match(/postid-(\d+)/)||[])[1];
   var api='/website_d32ed8a1/wp-json/wp/v2';
   var names=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -31,7 +37,7 @@
         return step(1);
       }
       var isNote=cat.slug==='note';
-      var page=isNote?'/website_d32ed8a1/note/?v=8':'/website_d32ed8a1/blog/?v=8';
+      var page=isNote?'/website_d32ed8a1/note/?v=9':'/website_d32ed8a1/blog/?v=9';
       var active=document.querySelector('.lp-nav__links a[href^="'+(isNote?'/website_d32ed8a1/note/':'/website_d32ed8a1/blog/')+'"]');
       if(active) active.setAttribute('aria-current','page');
       var current=String(cat.date||'').slice(0,7);

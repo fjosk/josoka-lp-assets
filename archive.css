@@ -11,6 +11,7 @@ body.page-id-74,body.page-id-267{background:var(--paper)!important}
 .lp-archive-hero__count{text-align:right}
 .lp-archive-hero__num{display:block;font-family:var(--display);font-weight:600;font-size:clamp(5rem,14vw,11rem);line-height:.82;letter-spacing:-.05em;color:var(--accent)}
 .lp-archive-hero__unit{display:block;font-family:var(--body);font-size:.92rem;color:var(--muted);margin-top:.5rem}
+.jsk-months-toggle{display:none}
 .jsk-archive-rail .lp-rail__months{display:flex;flex-direction:column;gap:.85rem;align-items:flex-start;max-height:calc(100vh - 160px);max-height:calc(100dvh - 160px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:4px}
 .jsk-archive-rail button{appearance:none;background:none;border:0;padding:0;cursor:pointer;font:inherit;line-height:1.3;color:var(--muted);opacity:.55;display:flex;align-items:center;gap:.45rem;text-align:left;transition:opacity .2s ease,color .2s ease}
 .jsk-archive-rail button::before{content:"";width:5px;height:5px;border:1px solid currentColor;display:inline-block;flex:0 0 auto;transition:background-color .2s ease,border-color .2s ease}
@@ -85,4 +86,12 @@ body.page-id-74,body.page-id-267{background:var(--paper)!important}
 @media(prefers-reduced-motion:reduce){
   .lp-archive__grid .jsk-post-thumb img,.lp-archive__grid .jsk-post-card{transition:none}
   .lp-archive__grid .jsk-post-card.is-enter{opacity:1;transform:none}
+}
+
+@media(max-width:1439px){
+  .lp-rail.jsk-archive-rail,.lp-rail.jsk-single-rail{display:flex;position:static;left:auto;top:auto;transform:none;z-index:auto;border-left:0;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:.55rem 0;margin:0 auto;width:min(1036px,calc(100% - 2rem));gap:0;font-size:12px;line-height:1.4}
+  .jsk-archive-rail .jsk-months-toggle,.jsk-single-rail .jsk-months-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:0;padding:.2rem 0;font-family:var(--body);font-size:12px;line-height:1.4;letter-spacing:.02em;color:var(--ink);cursor:pointer;text-align:left}
+  .jsk-months-toggle span{font-family:var(--mono);font-size:14px;color:var(--accent)}
+  .jsk-archive-rail .lp-rail__months,.jsk-single-rail .lp-rail__months{display:none;width:100%;max-height:50vh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;gap:.7rem;padding:.65rem 0 .2rem;margin:0}
+  .jsk-archive-rail.is-open .lp-rail__months,.jsk-single-rail.is-open .lp-rail__months{display:flex}
 }

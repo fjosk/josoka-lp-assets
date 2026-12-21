@@ -3,6 +3,17 @@
   var root=document.querySelector('[data-archive]'); if(!root) return;
   var grid=root.querySelector('[data-archive-grid]');
   var monthsBox=document.querySelector('[data-archive-months]');
+  var rail=monthsBox?monthsBox.closest('.lp-rail'):null;
+  var toggle=rail?rail.querySelector('.jsk-months-toggle'):null;
+  function closeMobileMonths(){
+    if(!rail||!rail.classList.contains('is-open')||!window.matchMedia('(max-width:1439px)').matches) return;
+    rail.classList.remove('is-open'); toggle.setAttribute('aria-expanded','false');
+    var sp=toggle.querySelector('span'); if(sp) sp.textContent='+';
+  }
+  if(toggle){ toggle.addEventListener('click',function(){
+    var open=rail.classList.toggle('is-open'); toggle.setAttribute('aria-expanded',open?'true':'false');
+    var sp=toggle.querySelector('span'); if(sp) sp.textContent=open?'-':'+';
+  }); }
   var statusEl=root.querySelector('[data-archive-status]');
   var sentinel=root.querySelector('[data-archive-sentinel]');
   var countEl=document.querySelector('[data-archive-count]');
@@ -33,7 +44,7 @@
       if(state.month===(key||'')) return;
       state.month=key||'';
       monthsBox.querySelectorAll('button').forEach(function(x){ x.classList.toggle('is-active',x===b); });
-      resetList();
+      resetList(); closeMobileMonths();
     });
     return b;
   }
