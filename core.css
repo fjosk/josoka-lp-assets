@@ -36,6 +36,7 @@ body{overflow-x:clip}
 .lp-body{font-size:1.05rem;line-height:1.62;color:var(--muted);max-width:62ch;margin:0;text-wrap:pretty}
 .lp-frame{position:relative;border:1px solid var(--ink);border-radius:0!important;overflow:hidden;background:var(--surface);isolation:isolate}
 .lp-cta{padding-bottom:clamp(3.5rem,7vw,6rem)}
+.lp-cta__inner{display:flex;flex-direction:column;align-items:flex-start}
 .lp-cta__h{max-width:14ch;font-size:clamp(2.4rem,5.4vw,4.6rem)}
 .lp-cta__alt{margin:1.25rem 0 0;font-size:.95rem;line-height:1.4;color:var(--muted)}
 .lp-cta__alt a{color:var(--ink)!important;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
@@ -78,6 +79,6 @@ body{overflow-x:clip}
 .jsk-lp .lp-rail a.is-active,.jsk-lp .lp-rail a.is-active:link,.jsk-lp .lp-rail a.is-active:visited{color:var(--accent)!important}
 @media(max-width:1439px){.lp-rail{display:none}}
 @media(max-width:640px){.lp-wrap{width:min(1180px,calc(100% - 2rem))}.lp-nav__inner{height:auto;padding:.6rem 0;flex-wrap:wrap;gap:.5rem .75rem}.lp-brand{font-size:11px}.lp-nav__links{order:3;flex-basis:100%;justify-content:space-between;gap:.8rem;font-size:.82rem;border-top:1px solid var(--line);padding-top:.5rem;margin-top:.1rem}.lp-btn--nav{font-size:.78rem;padding:0 .65rem}}
-@media(prefers-reduced-motion:reduce){.jsk-lp *,.jsk-lp *::before,.jsk-lp *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.jsk-lp [data-reveal],.js .lp-line>span,.js .lp-cta__h,.js .lp-cta__alt{opacity:1!important;clip-path:none!important;transform:none!important}.js [data-fade]{opacity:1!important}.lp-rail a{opacity:1!important}.lp-progress__bar{transform:scaleX(1)!important}}
+@media(prefers-reduced-motion:reduce){.jsk-lp *,.jsk-lp *::before,.jsk-lp *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.jsk-lp [data-reveal],.js .lp-line>span,.js .lp-cta__h,.js .lp-cta .lp-actions,.js .lp-cta__alt{opacity:1!important;clip-path:none!important;transform:none!important}.js [data-fade]{opacity:1!important}.lp-rail a{opacity:1!important}.lp-progress__bar{transform:scaleX(1)!important}}
 
 .jsk-lp [data-accent]{color:var(--accent)!important}
