@@ -111,7 +111,7 @@ var proofData=[{w:127.8,s:23.8,sl:3.0},{w:126.8,s:33.7,sl:5.3},{w:128.5,s:43.9,s
   function sectionReady(sec){
     var r=sec.getBoundingClientRect(), vh=window.innerHeight||1;
     if(wholeVisible(sec)) return true;
-    if(window.innerWidth<=900) return r.top<vh*0.72 && r.bottom>0;
+    if(window.innerWidth<=900) return r.top<vh*0.82 && r.bottom>0;
     return false;
   }
   function syncProof(p){
