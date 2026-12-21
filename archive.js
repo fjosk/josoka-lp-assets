@@ -70,9 +70,11 @@
     fetch(api+'/posts?'+params.join('&'),{credentials:'same-origin'}).then(function(res){
       if(!res.ok) throw new Error('posts fetch failed');
       var total=parseInt(res.headers.get('X-WP-TotalPages')||'1',10)||1;
-      return res.json().then(function(posts){ return {posts:posts,totalPages:total}; });
+      var count=parseInt(res.headers.get('X-WP-Total')||'',10);
+      return res.json().then(function(posts){ return {posts:posts,totalPages:total,count:count}; });
     }).then(function(data){
       if(id!==state.req) return;
+      if(countEl&&!isNaN(data.count)) countEl.textContent=data.count.toLocaleString('en-US');
       if(pageNo===1&&grid) grid.textContent='';
       var frag=document.createDocumentFragment();
       data.posts.forEach(function(p){
