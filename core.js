@@ -1,6 +1,7 @@
 (function(){
   'use strict';
   var root=document.querySelector('.jsk-lp'); if(!root) return;
+  var lang=root.getAttribute('data-lang')==='id'?'id':'en';
   var reduce=false; try{ reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
   function clamp01(v){ return Math.min(1,Math.max(0,v)); }
   function wholeVisible(el){
@@ -158,7 +159,8 @@
     });
   } else { finishLoader(); }
   var LP={root:root,reduce:reduce,clamp01:clamp01,wholeVisible:wholeVisible,onScroll:onScroll,refresh:runScroll,onLoaderDone:onLoaderDone,card:makeCard};
-  LP.monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  LP.lang=lang;
+  LP.monthNames=lang==='id'?['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember']:['January','February','March','April','May','June','July','August','September','October','November','December'];
   LP.pad=function(n){ return n<10?'0'+n:String(n); };
   LP.shiftMonth=function(key,delta){ var p=key.split('-'); var d=new Date(Date.UTC(parseInt(p[0],10),parseInt(p[1],10)-1+delta,1)); return d.toISOString().slice(0,7); };
   LP.monthLabel=function(key){ var p=key.split('-'); return LP.monthNames[parseInt(p[1],10)-1]+' '+p[0]; };

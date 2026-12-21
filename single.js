@@ -26,6 +26,7 @@
       var page='/website_d32ed8a1/'+(isNote?'note':'blog')+'/?v='+ver;
       var active=document.querySelector('.lp-nav__links a[href^="'+(isNote?'/website_d32ed8a1/note/':'/website_d32ed8a1/blog/')+'"]');
       if(active) active.setAttribute('aria-current','page');
+      var langLink=document.querySelector('.lp-lang'); if(langLink) langLink.href='/website_d32ed8a1/id/'+(isNote?'note':'blog')+'/?v='+ver;
       var current=String(cat.date||'').slice(0,7);
       var simulateMonths=parseInt(new URLSearchParams(location.search).get('simulate_months')||'0',10)||0;
       return fetchAllDates(cat.id)

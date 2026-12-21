@@ -1,6 +1,7 @@
 (function(){
   'use strict';
   var root=document.querySelector('[data-archive]'); if(!root) return;
+  var T=LP.lang==='id'?{all:'Semua post',end:'Akhir arsip.',err:'Gagal memuat tulisan. Gunakan tautan arsip WordPress di bawah.'}:{all:'All posts',end:'End of archive.',err:'Could not load posts. Use the WordPress archive link below.'};
   var grid=root.querySelector('[data-archive-grid]');
   var monthsBox=document.querySelector('[data-archive-months]');
   var rail=monthsBox?monthsBox.closest('.lp-rail'):null;
@@ -49,7 +50,7 @@
     });
     keys.sort().reverse();
     monthsBox.textContent='';
-    monthsBox.appendChild(makeMonthButton('','All posts',true));
+    monthsBox.appendChild(makeMonthButton('',T.all,true));
     keys.forEach(function(k){ monthsBox.appendChild(makeMonthButton(k,LP.monthLabel(k),false)); });
     if(simulateMonths>0){
       var baseKey=keys.length?keys[keys.length-1]:'2026-12';
@@ -65,7 +66,7 @@
   function loadPage(){
     if(state.loading||state.done) return;
     state.loading=true; var id=state.req; var pageNo=state.page;
-    if(periodEl) periodEl.textContent=state.month?LP.monthLabel(state.month):'All posts';
+    if(periodEl) periodEl.textContent=state.month?LP.monthLabel(state.month):T.all;
     setStatus('');
     var size=state.month?100:perPage;
     // shortcut: month view loads in one request capped at 100 posts; switch to paging if a month exceeds 100
@@ -87,7 +88,7 @@
       if(grid) grid.appendChild(frag);
       if(pageNo>1&&added.length){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ added.forEach(function(c){ c.classList.add('is-in'); }); }); }); }
       state.page=pageNo+1; state.totalPages=data.totalPages;
-      if(pageNo>=data.totalPages||!data.posts.length){ state.done=true; if(sentinel) sentinel.hidden=true; setStatus('End of archive.'); }
+      if(pageNo>=data.totalPages||!data.posts.length){ state.done=true; if(sentinel) sentinel.hidden=true; setStatus(T.end); }
       else setStatus('');
       state.loading=false;
       if(window.LP&&LP.refresh) LP.refresh();
@@ -95,7 +96,7 @@
     }).catch(function(){
       if(id!==state.req) return;
       state.loading=false;
-      setStatus('Could not load posts. Use the WordPress archive link below.');
+      setStatus(T.err);
     });
   }
   function maybeLoad(){
@@ -110,5 +111,5 @@
     LP.fetchAllDates(api,state.catId).then(buildMonths).then(function(applied){
       if(applied){ state.month=applied; resetList(); } else loadPage();
     }).catch(function(){ loadPage(); });
-  }).catch(function(){ setStatus('Could not load posts. Use the WordPress archive link below.'); });
+  }).catch(function(){ setStatus(T.err); });
 })();

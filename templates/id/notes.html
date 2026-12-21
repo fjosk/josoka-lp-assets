@@ -1,0 +1,35 @@
+{{>head}}
+<div class="jsk-lp lp-archive-page" data-lang="id">
+{{>progress}}
+{{>loader}}
+{{>nav}}
+{{>archive_rail}}
+
+<main>
+<section class="lp-section lp-archive-hero">
+  <div class="lp-wrap lp-archive-hero__grid">
+    <div>
+      <h1 class="lp-h1">Catatan tentang <span data-accent>AI.</span></h1>
+      <p class="lp-sub">Catatan lapangan soal agen, otomasi, sistem trading, dan pekerjaan di belakangnya. Atau sekadar hal acak dan unek-unek.</p>
+    </div>
+{{>archive_count}}
+  </div>
+</section>
+
+<section class="lp-section lp-archive-section" id="archive">
+  <div class="lp-wrap lp-archive" data-archive data-category="note">
+    <div class="lp-archive__main">
+      <div class="lp-archive__grid" data-archive-grid aria-live="polite">
+{{>archive_skeleton}}
+      </div>
+{{>archive_status}}    </div>
+  </div>
+</section>
+
+
+
+</main>
+
+{{>footer}}
+</div>
+{{>scripts}}

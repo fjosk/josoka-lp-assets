@@ -17,6 +17,13 @@ PAGES = {
     "product": {"id": 3773, "template": "page-no-title", "publish": True},
     "contact": {"id": 19, "template": "page-no-title", "publish": True},
     "tip": {"id": 72, "template": "page-no-title", "publish": True},
+    "id": {"id": 3960, "template": "page-no-title", "publish": True},
+    "id-work": {"id": 3961, "template": "page-no-title", "publish": True},
+    "id-blog": {"id": 3962, "template": "page-no-title", "publish": True},
+    "id-notes": {"id": 3963, "template": "page-no-title", "publish": True},
+    "id-product": {"id": 3964, "template": "page-no-title", "publish": True},
+    "id-contact": {"id": 3965, "template": "page-no-title", "publish": True},
+    "id-tip": {"id": 3966, "template": "page-no-title", "publish": True},
 }
 SINGLE_PATH = "/templates/twentytwentyfive//single"
 

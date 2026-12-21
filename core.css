@@ -20,6 +20,7 @@ body{overflow-x:clip}
 .lp-nav__links{display:flex;align-items:center;gap:clamp(1rem,2.4vw,2.2rem);font-family:var(--body);font-size:.95rem;font-weight:600}
 .lp-nav__links a{color:var(--ink)!important;position:relative;display:inline-flex;align-items:center;min-height:44px;padding:.25rem 0;border-bottom:1px solid transparent;transition:border-color .18s ease,color .18s ease}
 .lp-nav__links a:hover{border-color:var(--ink)}
+.lp-nav__links a.lp-lang{font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;color:var(--muted)!important}
 .lp-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;font-family:var(--body);font-size:.9rem;font-weight:600;line-height:1;letter-spacing:0;text-transform:none;padding:0 1.1rem;border:1px solid var(--accent);background:var(--accent);color:var(--paper)!important;border-radius:0;white-space:nowrap;cursor:pointer;transition:background-color .16s ease,color .16s ease,border-color .16s ease}
 .lp-btn:hover,.lp-btn:focus-visible{background:var(--ink);color:var(--paper)!important;border-color:var(--ink)}
 .lp-btn:active{background:var(--ink);color:var(--paper)!important;border-color:var(--ink)}
