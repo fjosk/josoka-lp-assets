@@ -1,8 +1,7 @@
 {{>head}}
 <div class="jsk-lp">
 {{>progress}}
-{{preload_assets}}
-<div class="lp-loader" id="lp-loader" aria-hidden="true"><img class="lp-loader__mascot" src="__LP_BASE__/anim-idle.webp" data-wave="__LP_BASE__/anim-wave.webp" alt="" width="88" height="120"/><span class="lp-loader__num">0%</span><div class="lp-loader__bar"><span></span></div></div>
+{{>loader}}
 <nav class="lp-rail" aria-label="Section index">
   <a href="#hero">00 Intro</a>
   <a href="#proof">01 Proof</a>
@@ -233,5 +232,5 @@
 
 {{>footer}}
 </div>
-<noscript><style>.lp-loader{display:none!important}.jsk-lp [data-reveal]{opacity:1!important;clip-path:none!important;transform:none!important}.lp-chart-line,.lp-conn__line{stroke-dashoffset:0!important}.lp-chart-area{opacity:1!important}.lp-conn__arrow{opacity:1!important}.lp-node{opacity:1!important;transform:none!important}.lp-progress__bar{transform:scaleX(1)!important}</style></noscript>
+<noscript><style>.jsk-lp [data-reveal]{opacity:1!important;clip-path:none!important;transform:none!important}.lp-chart-line,.lp-conn__line{stroke-dashoffset:0!important}.lp-chart-area{opacity:1!important}.lp-conn__arrow{opacity:1!important}.lp-node{opacity:1!important;transform:none!important}.lp-progress__bar{transform:scaleX(1)!important}</style></noscript>
 {{>scripts}}
