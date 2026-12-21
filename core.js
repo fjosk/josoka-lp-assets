@@ -84,7 +84,7 @@
   }
   function loadExcerpts(){
     var box=root.querySelector('[data-excerpts]'); if(!box||!window.fetch) return;
-    fetch('/website_d32ed8a1/wp-json/wp/v2/posts?per_page=6&_embed=wp:featuredmedia&_fields=id,date,link,title,excerpt,featured_media,_embedded',{credentials:'same-origin'}).then(function(r){
+    fetch('/website_d32ed8a1/wp-json/wp/v2/posts?per_page=6&_embed=wp:featuredmedia&_fields=id,date,link,title,excerpt,featured_media,_links,_embedded',{credentials:'same-origin'}).then(function(r){
       if(!r.ok) throw new Error('posts fetch failed');
       return r.json();
     }).then(function(posts){

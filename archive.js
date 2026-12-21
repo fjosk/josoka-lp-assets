@@ -56,7 +56,7 @@
     if(state.loading||state.done) return;
     state.loading=true; var id=state.req; var pageNo=state.page;
     if(pageNo===1) setStatus('Loading posts…'); else setStatus('Loading more…');
-    var params=['categories='+state.catId,'per_page='+perPage,'page='+pageNo,'_embed=wp:featuredmedia','_fields=id,date,link,title,excerpt,featured_media,_embedded'];
+    var params=['categories='+state.catId,'per_page='+perPage,'page='+pageNo,'_embed=wp:featuredmedia','_fields=id,date,link,title,excerpt,featured_media,_links,_embedded'];
     if(state.month){ var r=monthRange(state.month); params.push('after='+encodeURIComponent(r.after),'before='+encodeURIComponent(r.before)); }
     fetch(api+'/posts?'+params.join('&'),{credentials:'same-origin'}).then(function(res){
       if(!res.ok) throw new Error('posts fetch failed');
