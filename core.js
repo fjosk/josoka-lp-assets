@@ -13,7 +13,7 @@
   function schedule(){ if(!ticking){ ticking=true; requestAnimationFrame(runScroll); } }
   window.addEventListener('scroll',schedule,{passive:true});
   window.addEventListener('resize',schedule);
-  var revealEls=root.querySelectorAll('[data-reveal],[data-proof],.lp-proof__photo');
+  var revealEls=root.querySelectorAll('[data-reveal],[data-proof]');
   var cta=root.querySelector('.lp-cta');
   if(reduce){
     revealEls.forEach(function(el){ el.classList.add('is-visible'); });
