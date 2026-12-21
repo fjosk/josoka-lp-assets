@@ -17,6 +17,8 @@ PAGE_VARS = {
         "preload_work": '<link rel="preload" as="style" href="__LP_BASE__/work.css">',
         "page_script": '<script src="__LP_BASE__/home.js" defer></script>',
         "work_current": "",
+        "blog_current": "",
+        "notes_current": "",
         "cta_heading": 'Still reliant on <span data-accent>manual ops?</span>',
         "cta_label": "Send the brief",
     },
@@ -26,11 +28,35 @@ PAGE_VARS = {
         "preload_work": "",
         "page_script": "",
         "work_current": ' aria-current="page"',
+        "blog_current": "",
+        "notes_current": "",
         "cta_heading": 'Still doing <span data-accent>it by hand?</span>',
         "cta_label": "Book a training",
     },
+    "blog": {
+        "page_css": "archive.css",
+        "preload_assets": '<script>window.LP_PRELOAD=' + json.dumps(STATIC_IMGS) + ';try{if(sessionStorage.getItem("lp_preloaded")==="1")document.documentElement.classList.add("lp-preloaded")}catch(e){}</script>',
+        "preload_work": "",
+        "page_script": '<script src="__LP_BASE__/archive.js" defer></script>',
+        "work_current": "",
+        "blog_current": ' aria-current="page"',
+        "notes_current": "",
+        "cta_heading": 'Still reliant on <span data-accent>manual ops?</span>',
+        "cta_label": "Send the brief",
+    },
+    "notes": {
+        "page_css": "archive.css",
+        "preload_assets": '<script>window.LP_PRELOAD=' + json.dumps(STATIC_IMGS) + ';try{if(sessionStorage.getItem("lp_preloaded")==="1")document.documentElement.classList.add("lp-preloaded")}catch(e){}</script>',
+        "preload_work": "",
+        "page_script": '<script src="__LP_BASE__/archive.js" defer></script>',
+        "work_current": "",
+        "blog_current": "",
+        "notes_current": ' aria-current="page"',
+        "cta_heading": 'Still reliant on <span data-accent>manual ops?</span>',
+        "cta_label": "Send the brief",
+    },
 }
-for page in ("landing", "work"):
+for page in ("landing", "work", "blog", "notes"):
     html = (ROOT / "templates" / f"{page}.html").read_text()
     missing = [n for n in REQUIRED_INCLUDES if "{{>" + n + "}}" not in html]
     if missing:

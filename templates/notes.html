@@ -1,0 +1,73 @@
+{{>head}}
+<div class="jsk-lp lp-archive-page">
+{{>progress}}
+{{>loader}}
+<nav class="lp-rail" aria-label="Section index">
+  <a href="#archive">00 Archive</a>
+  <a href="#contact">01 Contact</a>
+</nav>
+{{>nav}}
+
+<main>
+<section class="lp-section lp-archive-hero">
+  <div class="lp-wrap lp-archive-hero__grid">
+    <div>
+      <h1 class="lp-h1">The machine works. <span data-accent>I take credit.</span></h1>
+      <p class="lp-sub">Ten essays typed by hand, not the pipeline.</p>
+    </div>
+    <div class="lp-archive-hero__count">
+      <span class="lp-archive-hero__num" data-archive-count>All</span>
+      <span class="lp-archive-hero__unit">entries</span>
+    </div>
+  </div>
+</section>
+
+<section class="lp-section lp-archive-section" id="archive">
+  <div class="lp-wrap lp-archive" data-archive data-category="notes">
+    <aside class="lp-archive__side">
+      <p class="lp-archive__label">By month</p>
+      <nav class="lp-archive__months" data-archive-months aria-label="Archive by month">
+        <button type="button" data-month="" class="is-active">All posts</button>
+      </nav>
+      <noscript><p class="lp-archive__noscript">Browse <a href="/website_d32ed8a1/category/notes/">the notes archive</a>.</p></noscript>
+    </aside>
+    <div class="lp-archive__main">
+      <div class="lp-archive__grid" data-archive-grid aria-live="polite">
+        <article class="lp-post-skeleton" aria-hidden="true"><div class="lp-post-skeleton__thumb"></div><div class="lp-post-skeleton__line lp-post-skeleton__line--short"></div><div class="lp-post-skeleton__line lp-post-skeleton__line--title"></div><div class="lp-post-skeleton__line lp-post-skeleton__line--body"></div></article>
+        <article class="lp-post-skeleton" aria-hidden="true"><div class="lp-post-skeleton__thumb"></div><div class="lp-post-skeleton__line lp-post-skeleton__line--short"></div><div class="lp-post-skeleton__line lp-post-skeleton__line--title"></div><div class="lp-post-skeleton__line lp-post-skeleton__line--body"></div></article>
+        <article class="lp-post-skeleton" aria-hidden="true"><div class="lp-post-skeleton__thumb"></div><div class="lp-post-skeleton__line lp-post-skeleton__line--short"></div><div class="lp-post-skeleton__line lp-post-skeleton__line--title"></div><div class="lp-post-skeleton__line lp-post-skeleton__line--body"></div></article>
+        <article class="lp-post-skeleton" aria-hidden="true"><div class="lp-post-skeleton__thumb"></div><div class="lp-post-skeleton__line lp-post-skeleton__line--short"></div><div class="lp-post-skeleton__line lp-post-skeleton__line--title"></div><div class="lp-post-skeleton__line lp-post-skeleton__line--body"></div></article>
+      </div>
+      <p class="lp-archive__status" data-archive-status role="status">Loading posts&hellip;</p>
+      <div class="lp-archive__sentinel" data-archive-sentinel aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<section class="lp-section lp-archive-about">
+  <div class="lp-wrap">
+    <h2 class="lp-h2">Essays, <span data-accent>not pipeline output.</span></h2>
+    <div class="lp-archive-facts">
+<div class="lp-archive-fact"><span class="lp-archive-fact__n">01</span><h3>Typed</h3><p>Every note is written by me.</p></div>
+<div class="lp-archive-fact"><span class="lp-archive-fact__n">02</span><h3>Edited</h3><p>Tightened until the argument holds.</p></div>
+<div class="lp-archive-fact"><span class="lp-archive-fact__n">03</span><h3>Published</h3><p>Filed under Director&rsquo;s Notes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="lp-section lp-archive-more">
+  <div class="lp-wrap">
+    <div class="lp-archive-next">
+<a class="lp-archive-next-card" href="/website_d32ed8a1/blog/"><span class="lp-archive-next-card__label">Blog</span><span class="lp-archive-next-card__title">Daily health logs</span></a>
+<a class="lp-archive-next-card" href="/website_d32ed8a1/portfolio/"><span class="lp-archive-next-card__label">Work</span><span class="lp-archive-next-card__title">Systems and training</span></a>
+<a class="lp-archive-next-card" href="/website_d32ed8a1/"><span class="lp-archive-next-card__label">Home</span><span class="lp-archive-next-card__title">How the system runs</span></a>
+    </div>
+  </div>
+</section>
+
+{{>cta}}
+</main>
+
+{{>footer}}
+</div>
+{{>scripts}}
