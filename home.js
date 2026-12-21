@@ -151,16 +151,18 @@ var proofData=[{w:127.8,s:23.8,sl:3.0},{w:126.8,s:33.7,sl:5.3},{w:128.5,s:43.9,s
       }).catch(function(){});
   }
   loadHealthStats();
+  var lastY=window.scrollY||0;
   LP.onScroll(function(){
     var y=window.scrollY||document.documentElement.scrollTop||0;
+    var up=y<lastY; lastY=y;
     if(heroVisual && window.innerWidth>900){ heroVisual.style.transform='translate3d(0,'+(Math.min(y,window.innerHeight)*0.07)+'px,0)'; }
     var vh=window.innerHeight||1;
     if(proofGrid){
       var r=proofGrid.getBoundingClientRect();
       syncProof(clamp01((vh*0.95-r.top)/(vh*0.83)));
     }
-    if(arch && archSec) arch.classList.toggle('is-visible',wholeVisible(archSec));
-    if(b2b && b2bSec) b2b.classList.toggle('is-visible',wholeVisible(b2bSec));
+    if(arch && archSec){ if(!up){ if(wholeVisible(archSec)) arch.classList.add('is-visible'); } else if(!wholeVisible(archSec)) arch.classList.remove('is-visible'); }
+    if(b2b && b2bSec){ if(!up){ if(wholeVisible(b2bSec)) b2b.classList.add('is-visible'); } else if(!wholeVisible(b2bSec)) b2b.classList.remove('is-visible'); }
     if(cascadeCards.length && cascadeTitle){
       var tr=cascadeTitle.getBoundingClientRect();
       var cp2=clamp01((vh-tr.top)/vh);
