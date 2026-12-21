@@ -64,7 +64,7 @@
   function makeCard(post){
     var title=decodeHtml(post&&post.title&&post.title.rendered||'');
     var ex=decodeHtml(post&&post.excerpt&&post.excerpt.rendered||'').replace(/\s*\[…\]\s*$/,'').trim();
-    var url=post&&post.link||''; if(url) url+=(url.indexOf('?')>-1?'&':'?')+'v=16';
+    var url=post&&post.link||''; if(url) url+=(url.indexOf('?')>-1?'&':'?')+'v=17';
     var date=post&&post.date||'';
     var media=(post&&post._embedded&&post._embedded['wp:featuredmedia']&&post._embedded['wp:featuredmedia'][0])||{};
     var sizes=(media.media_details&&media.media_details.sizes)||{};
