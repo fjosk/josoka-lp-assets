@@ -64,7 +64,7 @@
   function makeCard(post){
     var title=decodeHtml(post&&post.title&&post.title.rendered||'');
     var ex=decodeHtml(post&&post.excerpt&&post.excerpt.rendered||'').replace(/\s*\[…\]\s*$/,'').trim();
-    var url=post&&post.link||''; if(url) url+=(url.indexOf('?')>-1?'&':'?')+'v=9';
+    var url=post&&post.link||''; if(url) url+=(url.indexOf('?')>-1?'&':'?')+'v=10';
     var date=post&&post.date||'';
     var media=(post&&post._embedded&&post._embedded['wp:featuredmedia']&&post._embedded['wp:featuredmedia'][0])||{};
     var sizes=(media.media_details&&media.media_details.sizes)||{};
@@ -105,6 +105,7 @@
   var loaderBar=loader?loader.querySelector('.lp-loader__bar span'):null;
   var loaderNum=loader?loader.querySelector('.lp-loader__num'):null;
   var loaderMascot=loader?loader.querySelector('.lp-loader__mascot'):null;
+  if(loaderMascot){ var idleSrc=loaderMascot.getAttribute('data-src'); if(idleSrc&&!loaderMascot.getAttribute('src')) loaderMascot.src=idleSrc; }
   var loaderFinished=false, loaderCbs=[], waveStarted=false, waveRequested=false, ratioNow=0;
   var preloaded=false;
   try{ preloaded=sessionStorage.getItem('lp_preloaded')==='1'; }catch(e){}

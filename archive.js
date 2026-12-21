@@ -17,6 +17,7 @@
   var statusEl=root.querySelector('[data-archive-status]');
   var sentinel=root.querySelector('[data-archive-sentinel]');
   var countEl=document.querySelector('[data-archive-count]');
+  var periodEl=document.querySelector('[data-archive-period]');
   var category=root.getAttribute('data-category')||'note';
   var perPage=12;
   var initialMonth=(new URLSearchParams(location.search).get('month')||'');
@@ -90,7 +91,8 @@
   function loadPage(){
     if(state.loading||state.done) return;
     state.loading=true; var id=state.req; var pageNo=state.page;
-    if(pageNo===1) setStatus('Loading posts…'); else setStatus('Loading more…');
+    if(periodEl) periodEl.textContent=state.month?monthLabel(state.month):'All posts';
+    setStatus('');
     var size=state.month?100:perPage;
     // shortcut: month view loads in one request capped at 100 posts; switch to paging if a month exceeds 100
     var params=['categories='+state.catId,'per_page='+size,'page='+pageNo,'_embed=wp:featuredmedia','_fields=id,date,link,title,excerpt,featured_media,_links,_embedded'];
@@ -124,7 +126,7 @@
   }
   function maybeLoad(){
     if(!sentinel||state.loading||state.done) return;
-    if(sentinel.getBoundingClientRect().top<=window.innerHeight+800) loadPage();
+    if(sentinel.getBoundingClientRect().top<=window.innerHeight+1400) loadPage();
   }
   window.addEventListener('scroll',maybeLoad,{passive:true});
   window.addEventListener('resize',maybeLoad,{passive:true});

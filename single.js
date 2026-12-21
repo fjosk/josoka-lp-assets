@@ -37,7 +37,7 @@
         return step(1);
       }
       var isNote=cat.slug==='note';
-      var page=isNote?'/website_d32ed8a1/note/?v=9':'/website_d32ed8a1/blog/?v=9';
+      var page=isNote?'/website_d32ed8a1/note/?v=10':'/website_d32ed8a1/blog/?v=10';
       var active=document.querySelector('.lp-nav__links a[href^="'+(isNote?'/website_d32ed8a1/note/':'/website_d32ed8a1/blog/')+'"]');
       if(active) active.setAttribute('aria-current','page');
       var current=String(cat.date||'').slice(0,7);
