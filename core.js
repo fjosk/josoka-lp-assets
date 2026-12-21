@@ -15,29 +15,23 @@
   window.addEventListener('resize',schedule);
   var revealEls=root.querySelectorAll('[data-reveal],[data-proof]');
   var cta=root.querySelector('.lp-cta');
-  function setP(el,p){
-    el.style.setProperty('--rp',p.toFixed(3));
-    el.style.setProperty('--rpy',((1-p)*18).toFixed(2)+'px');
-    el.style.setProperty('--rpx',((p-1)*105).toFixed(2)+'%');
-    el.style.setProperty('--rps',(0.96+0.04*p).toFixed(3));
-    el.style.setProperty('--rclip',((1-p)*100).toFixed(1)+'%');
-    el.style.setProperty('--rpxr',((1-p)*40).toFixed(1)+'px');
-    el.style.setProperty('--rpxl',((p-1)*36).toFixed(1)+'px');
-    el.classList.toggle('is-visible',p>=1);
-  }
-  function scrub(){
+  function toggleReveals(){
     var vh=window.innerHeight||1;
     revealEls.forEach(function(el){
       var r=el.getBoundingClientRect();
-      setP(el,clamp01((vh*0.94-r.top)/(vh*0.52)));
+      var top=Math.max(r.top,0), bottom=Math.min(r.bottom,vh*0.94);
+      var vis=Math.max(0,bottom-top);
+      var ratio=vis/Math.min(r.height||1,vh*0.94);
+      var inView=ratio>=0.14;
+      if(!up){ if(inView) el.classList.add('is-visible'); }
+      else if(r.top>=vh){ el.classList.remove('is-visible'); }
     });
-    if(cta){ var cr=cta.getBoundingClientRect(); setP(cta,clamp01((vh*0.94-cr.top)/(vh*0.52))); }
   }
   if(reduce){
     revealEls.forEach(function(el){ el.classList.add('is-visible'); });
     if(cta) cta.classList.add('is-visible');
   } else {
-    onScroll(scrub);
+    onScroll(toggleReveals);
   }
   var railLinks=Array.prototype.slice.call(root.querySelectorAll('.lp-rail a'));
   var sections=railLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
@@ -56,6 +50,7 @@
     var y=window.scrollY||document.documentElement.scrollTop||0;
     var docH=document.documentElement.scrollHeight-window.innerHeight;
     if(progressBar) progressBar.style.transform='scaleX('+(docH>0?clamp01(y/docH):0)+')';
+    if(cta){ var cr=cta.getBoundingClientRect(); var vh=window.innerHeight||1; if(!up){ if(cr.top<vh*0.85 && cr.bottom>0) cta.classList.add('is-visible'); } else if(cr.top>=vh){ cta.classList.remove('is-visible'); } }
   });
 
   function cleanTxt(html){ var d=document.createElement('div'); d.innerHTML=html||''; return (d.textContent||'').replace(/\s+/g,' ').trim(); }

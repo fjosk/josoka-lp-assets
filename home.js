@@ -161,8 +161,8 @@ var proofData=[{w:127.8,s:23.8,sl:3.0},{w:126.8,s:33.7,sl:5.3},{w:128.5,s:43.9,s
       var r=proofGrid.getBoundingClientRect();
       syncProof(clamp01((vh*0.95-r.top)/(vh*0.83)));
     }
-    if(arch){ var ap=clamp01((vh*0.94-arch.getBoundingClientRect().top)/(vh*0.52)); arch.querySelectorAll('.lp-node').forEach(function(n,i){ var q=clamp01((ap-i*0.22)/0.56); n.style.setProperty('--rp',q.toFixed(3)); n.style.setProperty('--rpy',((1-q)*14).toFixed(2)+'px'); }); arch.querySelectorAll('.lp-conn').forEach(function(cn,i){ cn.style.setProperty('--rp',clamp01((ap-0.18-i*0.3)/0.32).toFixed(3)); }); }
-    if(b2b){ var bp=clamp01((vh*0.94-b2b.getBoundingClientRect().top)/(vh*0.52)); b2b.querySelectorAll('.lp-b2b__card').forEach(function(cn,i){ var q=clamp01((bp-i*0.14)/0.58); cn.style.setProperty('--rp',q.toFixed(3)); cn.style.setProperty('--rpy',((1-q)*14).toFixed(2)+'px'); }); }
+    if(arch && archSec){ if(!up){ if(wholeVisible(archSec)) arch.classList.add('is-visible'); } else if(archSec.getBoundingClientRect().top>=(window.innerHeight||1)) arch.classList.remove('is-visible'); }
+    if(b2b && b2bSec){ if(!up){ if(wholeVisible(b2bSec)) b2b.classList.add('is-visible'); } else if(b2bSec.getBoundingClientRect().top>=(window.innerHeight||1)) b2b.classList.remove('is-visible'); }
     if(cascadeCards.length && cascadeTitle){
       var tr=cascadeTitle.getBoundingClientRect();
       var cp2=clamp01((vh-tr.top)/vh);
