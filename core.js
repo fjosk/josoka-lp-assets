@@ -22,6 +22,7 @@
     el.style.setProperty('--rps',(0.96+0.04*p).toFixed(3));
     el.style.setProperty('--rclip',((1-p)*100).toFixed(1)+'%');
     el.style.setProperty('--rpxr',((1-p)*40).toFixed(1)+'px');
+    el.style.setProperty('--rpxl',((p-1)*36).toFixed(1)+'px');
     el.classList.toggle('is-visible',p>=1);
   }
   function scrub(){
