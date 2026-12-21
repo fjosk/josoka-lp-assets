@@ -157,7 +157,35 @@
       });
     });
   } else { finishLoader(); }
-  window.LP={root:root,reduce:reduce,clamp01:clamp01,wholeVisible:wholeVisible,onScroll:onScroll,refresh:runScroll,onLoaderDone:onLoaderDone,card:makeCard};
+  var LP={root:root,reduce:reduce,clamp01:clamp01,wholeVisible:wholeVisible,onScroll:onScroll,refresh:runScroll,onLoaderDone:onLoaderDone,card:makeCard};
+  LP.monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  LP.pad=function(n){ return n<10?'0'+n:String(n); };
+  LP.shiftMonth=function(key,delta){ var p=key.split('-'); var d=new Date(Date.UTC(parseInt(p[0],10),parseInt(p[1],10)-1+delta,1)); return d.toISOString().slice(0,7); };
+  LP.monthLabel=function(key){ var p=key.split('-'); return LP.monthNames[parseInt(p[1],10)-1]+' '+p[0]; };
+  LP.fetchAllDates=function(api,catId){
+    var acc=[];
+    function step(n){
+      return fetch(api+'/posts?categories='+catId+'&per_page=100&page='+n+'&_fields=date',{credentials:'same-origin'}).then(function(r){
+        if(!r.ok) throw new Error('dates fetch failed');
+        var tp=parseInt(r.headers.get('X-WP-TotalPages')||'1',10)||1;
+        return r.json().then(function(posts){ acc=acc.concat(posts||[]); return n<tp?step(n+1):acc; });
+      });
+    }
+    return step(1);
+  };
+  LP.bindMonthsToggle=function(rail,toggle){
+    function close(){
+      if(!rail||!rail.classList.contains('is-open')||!window.matchMedia('(max-width:1439px)').matches) return;
+      rail.classList.remove('is-open'); if(toggle) toggle.setAttribute('aria-expanded','false');
+      var sp=toggle?toggle.querySelector('span'):null; if(sp) sp.textContent='+';
+    }
+    if(toggle){ toggle.addEventListener('click',function(){
+      var open=rail.classList.toggle('is-open'); toggle.setAttribute('aria-expanded',open?'true':'false');
+      var sp=toggle.querySelector('span'); if(sp) sp.textContent=open?'-':'+';
+    }); }
+    return close;
+  };
+  window.LP=LP;
   runScroll();
   window.addEventListener('load',schedule);
   window.addEventListener('pageshow',schedule);

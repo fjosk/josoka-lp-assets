@@ -3,12 +3,7 @@
 {{>progress}}
 {{>loader}}
 {{>nav}}
-<nav class="lp-rail jsk-archive-rail" aria-label="Archive by month">
-  <button type="button" class="jsk-months-toggle" aria-expanded="false">Months <span>+</span></button>
-  <div class="lp-rail__months" data-archive-months>
-    <button type="button" data-month="" class="is-active">All posts</button>
-  </div>
-</nav>
+{{>archive_rail}}
 
 <main>
 <section class="lp-section lp-archive-hero">
@@ -17,11 +12,7 @@
       <h1 class="lp-h1">Written by <span data-accent>AI.</span></h1>
       <p class="lp-sub">Daily health logs, morning audits, and the numbers behind them.</p>
     </div>
-    <div class="lp-archive-hero__count">
-      <span class="lp-archive-hero__period" data-archive-period>All posts</span>
-      <span class="lp-archive-hero__num" data-archive-count>All</span>
-      <span class="lp-archive-hero__unit">entries</span>
-    </div>
+{{>archive_count}}
   </div>
 </section>
 
@@ -29,14 +20,9 @@
   <div class="lp-wrap lp-archive" data-archive data-category="blog">
     <div class="lp-archive__main">
       <div class="lp-archive__grid" data-archive-grid aria-live="polite">
-        <article class="lp-post-skeleton" aria-hidden="true"><div class="lp-post-skeleton__thumb"></div><div class="lp-post-skeleton__line lp-post-skeleton__line--short"></div><div class="lp-post-skeleton__line lp-post-skeleton__line--title"></div><div class="lp-post-skeleton__line lp-post-skeleton__line--body"></div></article>
-        <article class="lp-post-skeleton" aria-hidden="true"><div class="lp-post-skeleton__thumb"></div><div class="lp-post-skeleton__line lp-post-skeleton__line--short"></div><div class="lp-post-skeleton__line lp-post-skeleton__line--title"></div><div class="lp-post-skeleton__line lp-post-skeleton__line--body"></div></article>
-        <article class="lp-post-skeleton" aria-hidden="true"><div class="lp-post-skeleton__thumb"></div><div class="lp-post-skeleton__line lp-post-skeleton__line--short"></div><div class="lp-post-skeleton__line lp-post-skeleton__line--title"></div><div class="lp-post-skeleton__line lp-post-skeleton__line--body"></div></article>
-        <article class="lp-post-skeleton" aria-hidden="true"><div class="lp-post-skeleton__thumb"></div><div class="lp-post-skeleton__line lp-post-skeleton__line--short"></div><div class="lp-post-skeleton__line lp-post-skeleton__line--title"></div><div class="lp-post-skeleton__line lp-post-skeleton__line--body"></div></article>
+{{>archive_skeleton}}
       </div>
-      <p class="lp-archive__status" data-archive-status role="status">Loading posts&hellip;</p>
-      <div class="lp-archive__sentinel" data-archive-sentinel aria-hidden="true"></div>
-    </div>
+{{>archive_status}}    </div>
   </div>
 </section>
 

@@ -5,15 +5,7 @@
   var monthsBox=document.querySelector('[data-archive-months]');
   var rail=monthsBox?monthsBox.closest('.lp-rail'):null;
   var toggle=rail?rail.querySelector('.jsk-months-toggle'):null;
-  function closeMobileMonths(){
-    if(!rail||!rail.classList.contains('is-open')||!window.matchMedia('(max-width:1439px)').matches) return;
-    rail.classList.remove('is-open'); toggle.setAttribute('aria-expanded','false');
-    var sp=toggle.querySelector('span'); if(sp) sp.textContent='+';
-  }
-  if(toggle){ toggle.addEventListener('click',function(){
-    var open=rail.classList.toggle('is-open'); toggle.setAttribute('aria-expanded',open?'true':'false');
-    var sp=toggle.querySelector('span'); if(sp) sp.textContent=open?'-':'+';
-  }); }
+  var closeMobileMonths=LP.bindMonthsToggle(rail,toggle);
   var statusEl=root.querySelector('[data-archive-status]');
   var sentinel=root.querySelector('[data-archive-sentinel]');
   var countEl=document.querySelector('[data-archive-count]');
@@ -24,18 +16,11 @@
   var simulateMonths=parseInt(new URLSearchParams(location.search).get('simulate_months')||'0',10)||0;
   var api='/website_d32ed8a1/wp-json/wp/v2';
   var state={catId:0,page:1,totalPages:1,month:'',loading:false,done:false,req:0};
-  var monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
-
   function setStatus(msg){ if(statusEl) statusEl.textContent=msg||''; }
-  function shiftMonth(key,delta){ var p=key.split('-'); var d=new Date(Date.UTC(parseInt(p[0],10),parseInt(p[1],10)-1+delta,1)); return d.toISOString().slice(0,7); }
-  function monthLabel(key){
-    var p=key.split('-'); return monthNames[parseInt(p[1],10)-1]+' '+p[0];
-  }
   function monthRange(key){
     var p=key.split('-'), y=parseInt(p[0],10), m=parseInt(p[1],10);
     var ny=y, nm=m+1; if(nm>12){ nm=1; ny++; }
-    function pad(n){ return n<10?'0'+n:String(n); }
-    return {after:y+'-'+pad(m)+'-01T00:00:00', before:ny+'-'+pad(nm)+'-01T00:00:00'};
+    return {after:y+'-'+LP.pad(m)+'-01T00:00:00', before:ny+'-'+LP.pad(nm)+'-01T00:00:00'};
   }
   function makeMonthButton(key,label,active){
     var b=document.createElement('button');
@@ -65,10 +50,10 @@
     keys.sort().reverse();
     monthsBox.textContent='';
     monthsBox.appendChild(makeMonthButton('','All posts',true));
-    keys.forEach(function(k){ monthsBox.appendChild(makeMonthButton(k,monthLabel(k),false)); });
+    keys.forEach(function(k){ monthsBox.appendChild(makeMonthButton(k,LP.monthLabel(k),false)); });
     if(simulateMonths>0){
       var baseKey=keys.length?keys[keys.length-1]:'2026-12';
-      for(var si=1;si<=simulateMonths;si++){ var sk=shiftMonth(baseKey,-si); monthsBox.appendChild(makeMonthButton(sk,monthLabel(sk),false)); }
+      for(var si=1;si<=simulateMonths;si++){ var sk=LP.shiftMonth(baseKey,-si); monthsBox.appendChild(makeMonthButton(sk,monthLabel(sk),false)); }
     }
     if(initialMonth && monthsBox.querySelector('[data-month="'+initialMonth+'"]')){
       var active=monthsBox.querySelector('[data-month="'+initialMonth+'"]');
@@ -77,21 +62,10 @@
     }
     return '';
   }
-  function fetchAllDates(catId){
-    var acc=[];
-    function step(n){
-      return fetch(api+'/posts?categories='+catId+'&per_page=100&page='+n+'&_fields=date',{credentials:'same-origin'}).then(function(r){
-        if(!r.ok) throw new Error('dates fetch failed');
-        var tp=parseInt(r.headers.get('X-WP-TotalPages')||'1',10)||1;
-        return r.json().then(function(posts){ acc=acc.concat(posts||[]); return n<tp?step(n+1):acc; });
-      });
-    }
-    return step(1);
-  }
   function loadPage(){
     if(state.loading||state.done) return;
     state.loading=true; var id=state.req; var pageNo=state.page;
-    if(periodEl) periodEl.textContent=state.month?monthLabel(state.month):'All posts';
+    if(periodEl) periodEl.textContent=state.month?LP.monthLabel(state.month):'All posts';
     setStatus('');
     var size=state.month?100:perPage;
     // shortcut: month view loads in one request capped at 100 posts; switch to paging if a month exceeds 100
@@ -133,7 +107,7 @@
   fetch(api+'/categories?slug='+encodeURIComponent(category)+'&_fields=id,slug',{credentials:'same-origin'}).then(function(r){ return r.json(); }).then(function(cats){
     if(!cats||!cats.length) throw new Error('category missing');
     state.catId=cats[0].id;
-    fetchAllDates(state.catId).then(buildMonths).then(function(applied){
+    LP.fetchAllDates(api,state.catId).then(buildMonths).then(function(applied){
       if(applied){ state.month=applied; resetList(); } else loadPage();
     }).catch(function(){ loadPage(); });
   }).catch(function(){ setStatus('Could not load posts. Use the WordPress archive link below.'); });
