@@ -2,13 +2,13 @@
 
 Shared, per-page assets for the Josoka playground static pages (landing, Work).
 
-- `core.css` / `core.js`: shared tokens, base, nav, buttons, footer, progress bar, section rail, reveal observer, CTA visibility, and the shared loader (preload jobs, progress, wave handoff, `LP.onLoaderDone`).
+- `core.css` / `core.js`: shared tokens, base, nav, buttons, footer, progress bar, section rail, reveal observer, CTA visibility, shared loader, and shared month/date helpers (`LP.monthLabel`, `LP.shiftMonth`, `LP.fetchAllDates`, `LP.bindMonthsToggle`).
 - `home.css` / `home.js`: landing-page-only layout, proof chart, parallax, cascade, live blog stats (WP REST). No loader code.
 - `work.css`: Work-page-only layout.
 - `anim-idle.webp`, `anim-wave.webp`: Bara frames copied from josoka.com.
 - `josoka-mascot.png`, `josoka-favicon.png`: flame silhouette copied from josoka.com.
 
-Shared HTML fragments live in `components/`: head, progress, loader, nav, cta, footer, scripts. `templates/*.html` reference them as `{{>name}}`; `build_pages.py` expands includes and per-page values (`page_css`, `page_script`, `work_current`, `cta_heading`, `cta_label`) before deploy. The final CTA is a shared core component: `<section class="lp-section lp-cta" id="contact"><div class="lp-wrap lp-cta__inner">` with `.lp-cta__h`, `.lp-actions`, `.lp-cta__alt`. Section rail items stay page-specific because they point to each page own sections. Build: `python build_pages.py <asset-base-url> <outdir>`.
+Shared HTML fragments live in `components/`: head, progress, loader, nav, cta, footer, scripts, archive_rail, archive_count, archive_skeleton, archive_status. `templates/*.html` reference them as `{{>name}}`; `build_pages.py` expands includes, per-page values, and replaces `__V__` with `VERSION` plus `__LP_BASE__` with the CDN base. The single-post template is built from `templates/single.html` using the same `{{>nav}}` and `{{>footer}}` components. Build: `python build_pages.py <asset-base-url> <outdir>`. Deploy everything with `python deploy.py all` (or name targets: `landing work blog notes product contact tip single`).
 
 ## Rule for every new static page
 

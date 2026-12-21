@@ -18,7 +18,7 @@ PAGES = {
     "contact": {"id": 19, "template": "page-no-title", "publish": True},
     "tip": {"id": 72, "template": "page-no-title", "publish": True},
 }
-SINGLE_PATH = "/wp-json/wp/v2/templates/twentytwentyfive//single"
+SINGLE_PATH = "/templates/twentytwentyfive//single"
 
 
 def load_env():
