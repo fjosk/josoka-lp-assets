@@ -95,7 +95,7 @@
         meta.appendChild(tag); meta.appendChild(time);
         var h=document.createElement('h3'); h.className='lp-excerpt__title'; h.textContent=cleanTxt(p.title&&p.title.rendered);
         var txt=cleanTxt(p.excerpt&&p.excerpt.rendered).replace(/\s*\[\u2026\]\s*$/,'');
-        if(txt.length>155) txt=txt.slice(0,152).replace(/\s+\S*$/,'')+'\u2026';
+        if(txt.length>155){ txt=txt.slice(0,155); var sp=txt.lastIndexOf(' '); if(sp>120) txt=txt.slice(0,sp); txt+='\u2026'; }
         var ex=document.createElement('p'); ex.className='lp-excerpt__text'; ex.textContent=txt;
         a.appendChild(meta); a.appendChild(h); a.appendChild(ex); box.appendChild(a);
       });
