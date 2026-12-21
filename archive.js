@@ -6,8 +6,9 @@
   var statusEl=root.querySelector('[data-archive-status]');
   var sentinel=root.querySelector('[data-archive-sentinel]');
   var countEl=document.querySelector('[data-archive-count]');
-  var category=root.getAttribute('data-category')||'notes';
+  var category=root.getAttribute('data-category')||'note';
   var perPage=12;
+  var initialMonth=(new URLSearchParams(location.search).get('month')||'');
   var api='/website_d32ed8a1/wp-json/wp/v2';
   var state={catId:0,page:1,totalPages:1,month:'',loading:false,done:false,req:0};
   var monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -51,6 +52,12 @@
     monthsBox.textContent='';
     monthsBox.appendChild(makeMonthButton('','All posts',true));
     keys.forEach(function(k){ monthsBox.appendChild(makeMonthButton(k,monthLabel(k),false)); });
+    if(initialMonth && monthsBox.querySelector('[data-month="'+initialMonth+'"]')){
+      var active=monthsBox.querySelector('[data-month="'+initialMonth+'"]');
+      monthsBox.querySelectorAll('button').forEach(function(x){ x.classList.toggle('is-active',x===active); });
+      return initialMonth;
+    }
+    return '';
   }
   function loadPage(){
     if(state.loading||state.done) return;
@@ -96,7 +103,8 @@
       var total=parseInt(r.headers.get('X-WP-Total')||'0',10);
       if(total&&countEl) countEl.textContent=total.toLocaleString('en-US');
       return r.json();
-    }).then(buildMonths).catch(function(){});
-    loadPage();
+    }).then(buildMonths).then(function(applied){
+      if(applied){ state.month=applied; resetList(); } else loadPage();
+    }).catch(function(){ loadPage(); });
   }).catch(function(){ setStatus('Could not load posts. Use the WordPress archive link below.'); });
 })();
