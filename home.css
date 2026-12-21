@@ -114,7 +114,7 @@ body.home .wp-site-blocks,body.home main,body.home .entry-content,body.home .wp-
 .js .lp-hero__copy .lp-actions{opacity:0;animation:lp-hero-fade .45s ease .78s forwards}
 .js .lp-hero__visual .lp-hero__photo{opacity:0}
 .js .lp-hero__copy.is-visible + .lp-hero__visual .lp-hero__photo{animation:lp-photo-in .9s cubic-bezier(.22,1,.36,1) .08s both}
-@keyframes lp-photo-in{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:none}}
+@keyframes lp-photo-in{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
 @keyframes lp-hero-fade{from{opacity:0}to{opacity:1}}
 .js [data-proof] .lp-lines .lp-line>span{opacity:0;transform:translateX(-105%);transition:opacity .55s ease,transform .7s cubic-bezier(.22,1,.36,1)}
 .js [data-proof].is-visible .lp-lines .lp-line>span{animation:lp-line-slide .7s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--t0,0s) + var(--i,0)*.12s)}
@@ -127,6 +127,8 @@ body.home .wp-site-blocks,body.home main,body.home .entry-content,body.home .wp-
 .lp-proof__grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(1.4rem,3vw,2.4rem);align-items:stretch}
 .lp-proof__photo{min-height:420px;height:auto;align-self:stretch;border:0}
 .lp-proof__photo img{width:100%;height:100%;object-fit:cover;object-position:center 35%;filter:grayscale(1) contrast(1.2) brightness(.95)}
+.js .lp-proof__photo[data-reveal]{opacity:0;transform:scale(.92);clip-path:none;transition:none}
+.js .lp-proof__photo[data-reveal].is-visible{opacity:1;transform:none;clip-path:none;animation:lp-photo-in .95s cubic-bezier(.22,1,.36,1) both}
 .lp-dash{border:0;background:transparent;background-image:none;min-height:0;overflow:visible}
 .lp-chart{padding:0}
 .lp-chart .lp-gridline{stroke-width:.6}
