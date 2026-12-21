@@ -123,7 +123,7 @@ body.home .wp-site-blocks,body.home main,body.home .entry-content,body.home .wp-
 .js .lp-hero__copy.is-visible .lp-lines .lp-line>span{animation:lp-line-slide .7s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--t0,0s) + var(--i,0)*.12s)}
 .js .lp-hero__copy .lp-actions{opacity:0;animation:lp-hero-fade .45s ease .78s forwards}
 .js .lp-hero__visual .lp-ops{opacity:0}
-.js .lp-hero__copy.is-visible + .lp-hero__visual .lp-ops{animation:lp-photo-in .9s cubic-bezier(.22,1,.36,1) 1.3s both}
+.js .lp-hero__copy.is-visible + .lp-hero__visual .lp-ops{animation:lp-photo-in .9s cubic-bezier(.22,1,.36,1) .08s both}
 @keyframes lp-photo-in{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:none}}
 @keyframes lp-hero-fade{from{opacity:0}to{opacity:1}}
 .js [data-proof] .lp-lines .lp-line>span{opacity:0;transform:translateX(-105%)}

@@ -27,7 +27,7 @@
     if(!opsVals || opsScheduled || !heroShownAt) return;
     opsScheduled=true;
     if(reduce){ setOps(opsVals); return; }
-    var wait=Math.max(0,1300-(Date.now()-heroShownAt));
+    var wait=Math.max(0,80-(Date.now()-heroShownAt));
     setTimeout(function(){ animateOps(opsVals); },wait);
   }
   function wordsIn(node){
