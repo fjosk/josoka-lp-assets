@@ -5,13 +5,13 @@ body.page-id-74,body.page-id-267{background:var(--paper)!important}
 .lp-nav__links a[aria-current="page"]{border-color:var(--ink)}
 .lp-archive-hero{display:flex;align-items:center;justify-content:center;min-height:auto;border-top:0;padding-top:clamp(1.5rem,3vw,2.4rem);padding-bottom:clamp(2rem,4vw,3rem)}
 .lp-archive-hero .lp-wrap{flex:0 1 auto;width:min(1180px,calc(100% - 4rem));min-width:0;margin:0 auto}
-.lp-archive-hero__grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(1.4rem,3vw,2.4rem);align-items:end;width:100%;min-width:0;min-height:0}
+.lp-archive-hero__grid{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:clamp(1.4rem,3vw,2.4rem);align-items:start;width:100%;min-width:0;min-height:0}
 .lp-archive-hero .lp-h1{max-width:18ch}
 .lp-archive-hero .lp-sub{max-width:48ch;margin-top:1.1rem}
-.lp-archive-hero__count{text-align:right;min-width:0;max-width:48%}
-.lp-archive-hero__num{display:block;font-family:var(--display);font-weight:600;font-size:clamp(4rem,9vw,8.5rem);line-height:.82;letter-spacing:-.05em;color:var(--accent);white-space:nowrap}
+.lp-archive-hero__count{text-align:right;justify-self:end;white-space:nowrap}
+.lp-archive-hero__num{display:block;font-family:var(--display);font-weight:600;font-size:clamp(4rem,8vw,7rem);line-height:.82;letter-spacing:-.05em;color:var(--accent);white-space:nowrap}
 .lp-archive-hero__unit{display:block;font-family:var(--body);font-size:.92rem;color:var(--muted);margin-top:.5rem}
-.lp-archive-hero__period{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:.45rem}
+.lp-archive-hero__period{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:.45rem;white-space:nowrap}
 .jsk-months-toggle{display:none}
 .jsk-archive-rail .lp-rail__months{display:flex;flex-direction:column;gap:.85rem;align-items:flex-start;max-height:calc(100vh - 160px);max-height:calc(100dvh - 160px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:4px}
 .jsk-archive-rail .lp-rail__months button{appearance:none;background:none;border:0;padding:0;cursor:pointer;font:inherit;line-height:1.3;color:var(--muted);opacity:.55;display:flex;align-items:center;gap:.45rem;text-align:left;transition:opacity .2s ease,color .2s ease}
