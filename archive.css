@@ -3,9 +3,9 @@ body.page-id-74 .wp-site-blocks,body.page-id-74 main,body.page-id-74 .entry-cont
 body.page-id-267 .wp-site-blocks,body.page-id-267 main,body.page-id-267 .entry-content,body.page-id-267 .wp-block-post-content{padding:0!important;margin:0!important;max-width:none!important;width:100%!important}
 body.page-id-74,body.page-id-267{background:var(--paper)!important}
 .lp-nav__links a[aria-current="page"]{border-color:var(--ink)}
-.lp-archive-hero{display:flex;align-items:center;justify-content:center;min-height:86svh;border-top:0;padding-top:clamp(4.5rem,8vw,7.5rem);padding-bottom:clamp(4rem,7.5vw,6.5rem)}
+.lp-archive-hero{display:flex;align-items:center;justify-content:center;min-height:auto;border-top:0;padding-top:clamp(1.5rem,3vw,2.4rem);padding-bottom:clamp(2rem,4vw,3rem)}
 .lp-archive-hero .lp-wrap{flex:0 1 auto;width:min(1180px,calc(100% - 4rem));min-width:0;margin:0 auto}
-.lp-archive-hero__grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(1.4rem,3vw,2.4rem);align-items:end;width:100%;min-width:0;min-height:clamp(380px,56svh,520px)}
+.lp-archive-hero__grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(1.4rem,3vw,2.4rem);align-items:end;width:100%;min-width:0;min-height:0}
 .lp-archive-hero .lp-h1{max-width:18ch}
 .lp-archive-hero .lp-sub{max-width:48ch;margin-top:1.1rem}
 .lp-archive-hero__count{text-align:right}
