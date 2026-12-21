@@ -14,12 +14,12 @@ body.single-post *{animation:none!important;transition:none!important;scroll-beh
 .jsk-single-rail .lp-rail__months a{white-space:nowrap}
 .jsk-single__article{min-width:0}
 .jsk-single__title{font-family:var(--display);font-weight:700;font-size:clamp(2.25rem,4.4vw,3.7rem);line-height:1.03;letter-spacing:-.035em;margin:0 0 1.1rem;max-width:22ch;text-wrap:balance;overflow-wrap:break-word}
-.jsk-single__meta{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;font-family:var(--mono);font-size:12px;line-height:1.5;letter-spacing:.02em;color:var(--muted);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:.65rem 0;margin:0 0 2rem}
+.jsk-single__meta{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;font-family:var(--mono);font-size:12px;line-height:1.5;letter-spacing:.02em;color:var(--muted);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:.65rem 0;margin:0}
 .jsk-single__meta .wp-block-post-date,.jsk-single__meta .wp-block-post-date *{color:var(--muted)!important;font-family:var(--mono);font-size:12px;letter-spacing:.02em}
 .jsk-single__meta .wp-block-post-terms,.jsk-single__meta .wp-block-post-terms a{font-family:var(--mono);font-size:12px;letter-spacing:.02em}
 .jsk-single__meta a{color:var(--accent);text-decoration:none}
 .jsk-single__meta a:hover{text-decoration:underline}
-.jsk-single__article .wp-block-post-content{font-family:var(--body);font-size:1.05rem;line-height:1.72;color:var(--ink);width:100%;max-width:none;margin:0}
+.jsk-single__article .wp-block-post-content{font-family:var(--body);font-size:1.05rem;line-height:1.72;color:var(--ink);width:100%;max-width:none;margin:1rem 0 0}
 .jsk-single__article .wp-block-post-content p{margin:0 0 1.25rem}
 .jsk-single__article .wp-block-post-content h2,.jsk-single__article .wp-block-post-content h3{font-family:var(--display);font-weight:600;letter-spacing:-.025em;line-height:1.12;color:var(--ink);text-wrap:balance}
 .jsk-single__article .wp-block-post-content h2{font-size:clamp(1.6rem,2.7vw,2.15rem);margin:2.2rem 0 .8rem}
@@ -37,7 +37,7 @@ body.single-post *{animation:none!important;transition:none!important;scroll-beh
 .jsk-single__article .wrap h2{font-family:var(--display);letter-spacing:-.02em}
 .jsk-single__article .wrap .stats,.jsk-single__article .wrap .trend{font-family:var(--body)}
 .jsk-single__article .wrap .stat,.jsk-single__article .wrap .trend{border-color:var(--line)}
-.jsk-article-meta{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.7rem 0;margin:0 0 2rem}
+.jsk-article-meta{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);border-top:0;border-bottom:1px solid var(--line);padding:.45rem 0 .7rem;margin:0 0 2rem}
 .jsk-article-meta .jsk-sep{color:var(--muted);opacity:.5}
 .jsk-article-callout{display:flex;gap:.7rem;align-items:flex-start;border:1px solid var(--line);background:var(--surface);padding:1rem 1.15rem;margin:2.6rem 0 0;font-family:var(--mono);font-size:11px;line-height:1.6;letter-spacing:.02em;color:var(--ink)}
 .jsk-article-callout__mark{color:var(--accent);font-weight:600;flex:0 0 auto}
