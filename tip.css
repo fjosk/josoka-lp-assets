@@ -1,0 +1,21 @@
+/* Hallmark v2.0.0 - Josoka playground tip jar - editorial blueprint - genre editorial - nav masthead - footer colophon */
+body.page-id-72 .wp-block-template-part{display:none!important}
+body.page-id-72 .wp-site-blocks,body.page-id-72 main,body.page-id-72 .entry-content,body.page-id-72 .wp-block-post-content{padding:0!important;margin:0!important;max-width:none!important;width:100%!important}
+body.page-id-72{background:var(--paper)!important}
+.lp-tip-hero{padding:clamp(2.5rem,6vw,5rem) 0 clamp(2rem,4vw,3.5rem);border-top:0}
+.lp-tip-hero__grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,6vw,5rem);align-items:end}
+.lp-tip-hero .lp-h1{max-width:none;font-size:clamp(3.4rem,8vw,7rem);letter-spacing:-.045em}
+.lp-tip-hero__lead{margin:0;font-size:clamp(1.06rem,1.4vw,1.22rem);line-height:1.55;color:var(--muted);max-width:38ch;text-wrap:pretty}
+.lp-tip-pay{padding-bottom:clamp(3.5rem,7vw,6rem)}
+.lp-tip-pay .lp-body{max-width:62ch}
+.lp-tip-methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,4vw,3.5rem);margin-top:clamp(2rem,4vw,3rem)}
+.lp-tip-method{border-top:1px solid var(--ink);padding-top:1.1rem;min-width:0}
+.lp-tip-method__name{font-family:var(--display);font-weight:600;font-size:1.2rem;line-height:1.2;margin:0 0 .8rem}
+.lp-tip-method__value{margin:0;font-family:var(--mono);font-size:clamp(1.15rem,1.7vw,1.5rem);line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
+.lp-tip-method__value code{font:inherit;background:none;padding:0}
+.lp-tip-method__value a{color:var(--accent);border-bottom:1px solid var(--accent);text-decoration:none}
+.lp-tip-method__value a:hover{color:var(--ink);border-color:var(--ink)}
+.lp-tip-method__fine{margin:.7rem 0 0;font-size:.9rem;line-height:1.5;color:var(--muted)}
+.lp-tip-note{margin:clamp(2.5rem,5vw,4rem) 0 0;padding-top:1.2rem;border-top:1px solid var(--line);font-size:.95rem;line-height:1.6;color:var(--muted);max-width:62ch}
+@media(max-width:900px){.lp-tip-hero__grid{grid-template-columns:minmax(0,1fr);gap:1.4rem;align-items:start}.lp-tip-hero{padding-top:2.5rem}.lp-tip-methods{grid-template-columns:minmax(0,1fr);gap:1.6rem}}
+@media(max-width:640px){.lp-tip-hero .lp-h1{font-size:clamp(3rem,15vw,4.5rem)}}
