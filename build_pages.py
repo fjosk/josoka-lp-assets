@@ -1,14 +1,18 @@
 from pathlib import Path
 import sys
+import re
+import json
 
 ROOT = Path(__file__).resolve().parent
 BASE = sys.argv[1] if len(sys.argv) > 1 else "lp"
 OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "dist"
 OUT.mkdir(parents=True, exist_ok=True)
 COMPONENTS = ("head", "progress", "nav", "cta", "footer", "scripts")
+WORK_IMGS = sorted(set(re.findall(r'src="([^"]+)"', (ROOT / "templates" / "work.html").read_text())))
 PAGE_VARS = {
     "landing": {
         "page_css": "home.css",
+        "preload_assets": '<script>window.LP_PRELOAD=' + json.dumps(WORK_IMGS) + ';</script>',
         "preload_work": '<link rel="preload" as="style" href="__LP_BASE__/work.css">',
         "page_script": '<script src="__LP_BASE__/home.js" defer></script>',
         "work_current": "",
