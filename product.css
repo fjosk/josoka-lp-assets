@@ -1,0 +1,11 @@
+body{background:#F4F1EA!important;overflow-x:clip}
+body .wp-block-template-part,body .jsk-hud{display:none!important}
+body .wp-site-blocks,body main,body .entry-content,body .wp-block-post-content{padding:0!important;margin:0!important;max-width:none!important;width:100%!important}
+.lp-product-page{background:var(--paper);min-height:100vh;display:flex;flex-direction:column}
+.lp-product-page main{flex:1;display:flex;align-items:center;justify-content:center;width:100%}
+.lp-product-hero{width:100%;padding:clamp(4rem,12vw,8rem) 0;text-align:center}
+.lp-product-hero__inner{width:min(1036px,calc(100% - 4rem));margin:0 auto}
+.lp-product-eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 1.1rem}
+.lp-product-hero .lp-h1{font-size:clamp(3.4rem,9vw,7.5rem);line-height:.92;letter-spacing:-.045em;max-width:none}
+.lp-product-page .lp-footer{margin-top:0}
+@media(max-width:640px){.lp-product-hero__inner{width:min(1036px,calc(100% - 2rem))}}
