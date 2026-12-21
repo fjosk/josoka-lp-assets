@@ -23,14 +23,6 @@ body{overflow-x:clip}
 .lp-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;font-family:var(--body);font-size:.9rem;font-weight:600;line-height:1;letter-spacing:0;text-transform:none;padding:0 1.1rem;border:1px solid var(--accent);background:var(--accent);color:var(--paper)!important;border-radius:0;white-space:nowrap;cursor:pointer;transition:background-color .16s ease,color .16s ease,border-color .16s ease}
 .lp-btn:hover,.lp-btn:focus-visible{background:var(--ink);color:var(--paper)!important;border-color:var(--ink)}
 .lp-btn:active{background:var(--ink);color:var(--paper)!important;border-color:var(--ink)}
-.lp-btn--nav{font-size:.82rem;padding:0 .85rem}
-.lp-btn{position:relative}
-.lp-corners{position:absolute;inset:4px;pointer-events:none;display:block;color:var(--ink)!important}
-.lp-corners span{position:absolute;width:6px;height:6px;border:0 solid var(--ink)!important;color:var(--ink)!important;opacity:.9}
-.lp-corners span:nth-child(1){top:0;left:0;border-top-width:1px;border-left-width:1px}
-.lp-corners span:nth-child(2){top:0;right:0;border-top-width:1px;border-right-width:1px}
-.lp-corners span:nth-child(3){bottom:0;left:0;border-bottom-width:1px;border-left-width:1px}
-.lp-corners span:nth-child(4){bottom:0;right:0;border-bottom-width:1px;border-right-width:1px}
 .jsk-lp .lp-btn:hover,.jsk-lp .lp-btn:focus-visible,.jsk-lp .lp-btn:active{text-shadow:none!important;box-shadow:none!important}
 .lp-section{padding:clamp(3.6rem,6.5vw,5.6rem) 0;border-top:1px solid var(--line)}
 .jsk-lp section[id]{scroll-margin-top:84px}
