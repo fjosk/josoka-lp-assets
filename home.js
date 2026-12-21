@@ -39,11 +39,14 @@
     }
     return n;
   }
-  function loadOps(){
-    if(!opsStats || !window.fetch) return;
+  function wpRoot(){
     var apiLink=document.querySelector('link[rel="https://api.w.org/"]');
     var rest=apiLink?apiLink.href:(location.origin+'/wp-json/');
-    if(rest.charAt(rest.length-1)!=='/') rest+='/';
+    return rest.charAt(rest.length-1)==='/'?rest:rest+'/';
+  }
+  function loadOps(){
+    if(!opsStats || !window.fetch) return;
+    var rest=wpRoot();
     function getPosts(page,acc){
       var u=rest+'wp/v2/posts?per_page=100&page='+page+'&_fields=id,date,yoast_head_json.schema';
       return fetch(u).then(function(r){
@@ -111,6 +114,33 @@ var proofData=[{w:127.8,s:23.8,sl:3.0},{w:126.8,s:33.7,sl:5.3},{w:128.5,s:43.9,s
     if(metricEls.steps) metricEls.steps.textContent=s.toFixed(1);
     if(metricEls.sleep) metricEls.sleep.textContent=sl.toFixed(1);
   }
+  function loadHealthStats(){
+    if(!window.fetch) return;
+    var rest=wpRoot();
+    fetch(rest+'wp/v2/categories?slug=health-log&_fields=id')
+      .then(function(r){ if(!r.ok) throw new Error('cat'); return r.json(); })
+      .then(function(cats){
+        if(!cats || !cats.length) return;
+        return fetch(rest+'wp/v2/posts?categories='+encodeURIComponent(cats[0].id)+'&per_page=1&_fields=id,date,content')
+          .then(function(r){ if(!r.ok) throw new Error('post'); return r.json(); });
+      })
+      .then(function(posts){
+        if(!posts || !posts.length) return;
+        var doc=new DOMParser().parseFromString(posts[0].content.rendered,'text/html');
+        var vals={};
+        doc.querySelectorAll('.stat').forEach(function(el){
+          var l=el.querySelector('.l'), v=el.querySelector('.v');
+          if(l&&v) vals[l.textContent.trim().toLowerCase()]=v.textContent.trim();
+        });
+        var w=parseFloat((vals.weight||'').replace(/[^0-9.]/g,''));
+        var st=parseFloat((vals.steps||'').replace(/[^0-9.]/g,''));
+        var sl=parseFloat((vals.sleep||'').replace(/[^0-9.]/g,''));
+        if(!isFinite(w)||!isFinite(st)||!isFinite(sl)) return;
+        proofData[proofData.length-1]={w:w,s:st/1000,sl:sl};
+        LP.refresh();
+      }).catch(function(){});
+  }
+  loadHealthStats();
   LP.onScroll(function(){
     var y=window.scrollY||document.documentElement.scrollTop||0;
     if(heroVisual && window.innerWidth>900){ heroVisual.style.transform='translate3d(0,'+(Math.min(y,window.innerHeight)*0.07)+'px,0)'; }
