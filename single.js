@@ -38,7 +38,7 @@
       }
       var isNote=cat.slug==='note';
       if(isNote){ root.querySelectorAll('.jsk-single__meta .wp-block-post-terms a').forEach(function(t){ t.textContent='Note'; }); }
-      var page=isNote?'/website_d32ed8a1/note/?v=21':'/website_d32ed8a1/blog/?v=21';
+      var page=isNote?'/website_d32ed8a1/note/?v=23':'/website_d32ed8a1/blog/?v=23';
       var active=document.querySelector('.lp-nav__links a[href^="'+(isNote?'/website_d32ed8a1/note/':'/website_d32ed8a1/blog/')+'"]');
       if(active) active.setAttribute('aria-current','page');
       var current=String(cat.date||'').slice(0,7);
