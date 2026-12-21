@@ -95,7 +95,7 @@
       if(pageNo===1&&grid) grid.textContent='';
       var frag=document.createDocumentFragment(), added=[];
       data.posts.forEach(function(p){
-        var card=window.LP&&LP.card?LP.card(p):null; if(card){ card.classList.add('is-enter'); added.push(card); frag.appendChild(card); }
+        var card=window.LP&&LP.card?LP.card(p):null; if(card){ if(pageNo>1) card.classList.add('is-enter'); added.push(card); frag.appendChild(card); }
       });
       if(grid) grid.appendChild(frag);
       if(pageNo>1&&added.length){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ added.forEach(function(c){ c.classList.add('is-in'); }); }); }); }
