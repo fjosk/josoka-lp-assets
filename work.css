@@ -1,4 +1,6 @@
 /* Hallmark v2.0.0 - Josoka playground work - editorial blueprint - genre editorial - nav masthead - footer colophon */
+body.page-id-75 .wp-block-template-part{display:none!important}
+body.page-id-75 .wp-site-blocks,body.page-id-75 main,body.page-id-75 .entry-content,body.page-id-75 .wp-block-post-content{padding:0!important;margin:0!important;max-width:none!important;width:100%!important}
 /* Josoka Work page styles */
 body.page-id-75{background:var(--paper)!important}
 .lp-nav__links a[aria-current="page"]{border-color:var(--ink)}
