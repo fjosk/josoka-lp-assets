@@ -84,7 +84,7 @@
   var loaderBar=loader?loader.querySelector('.lp-loader__bar span'):null;
   var loaderNum=loader?loader.querySelector('.lp-loader__num'):null;
   var loaderMascot=loader?loader.querySelector('.lp-loader__mascot'):null;
-  var loaderFinished=false, loaderCbs=[], waveStarted=false, waveRequested=false;
+  var loaderFinished=false, loaderCbs=[], waveStarted=false, waveRequested=false, ratioNow=0;
   var preloaded=false;
   try{ preloaded=sessionStorage.getItem('lp_preloaded')==='1'; }catch(e){}
   function onLoaderDone(fn){ if(typeof fn!=='function') return; if(loaderFinished) fn(); else loaderCbs.push(fn); }
@@ -92,7 +92,7 @@
     if(waveRequested||waveStarted||loaderFinished||!loaderMascot||reduce) return;
     waveRequested=true;
     setTimeout(function(){
-      if(loaderFinished||waveStarted) return;
+      if(loaderFinished||waveStarted||ratioNow>=.65) return;
       var wave=loaderMascot.getAttribute('data-wave');
       if(!wave) return;
       waveStarted=true;
@@ -127,7 +127,7 @@
     else jobs.forEach(function(job){
       Promise.resolve(job).then(function(){
         done++;
-        var ratio=done/total;
+        var ratio=done/total; ratioNow=ratio;
         if(loaderBar) loaderBar.style.transform='scaleX('+ratio.toFixed(3)+')';
         if(loaderNum) loaderNum.textContent=Math.round(ratio*100)+'%';
         if(ratio>=.5 && ratio<1) requestWave();
