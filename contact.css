@@ -3,13 +3,13 @@ body.page-id-19 .wp-block-template-part{display:none!important}
 body.page-id-19 .wp-site-blocks,body.page-id-19 main,body.page-id-19 .entry-content,body.page-id-19 .wp-block-post-content{padding:0!important;margin:0!important;max-width:none!important;width:100%!important}
 body.page-id-19{background:var(--paper)!important}
 .lp-contact-hero{padding:clamp(2.5rem,6vw,5rem) 0 clamp(2rem,4vw,3.5rem);border-top:0}
-.lp-contact-hero__grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:clamp(2rem,6vw,5.5rem);align-items:end}
+.lp-contact-hero__grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:clamp(2rem,6vw,5.5rem);align-items:center}
 .lp-contact-hero__copy{min-width:0}
 .lp-contact-hero .lp-h1{max-width:14ch;font-size:clamp(2.8rem,5.4vw,5rem)}
 .lp-contact-hero .lp-sub{margin:1.5rem 0 0;font-size:clamp(1.06rem,1.4vw,1.22rem);line-height:1.55;color:var(--muted);max-width:52ch;text-wrap:pretty}
 .lp-contact-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:1.8rem}
 .lp-contact-fine{margin:1rem 0 0;font-size:.88rem;line-height:1.5;color:var(--muted);max-width:48ch}
-.lp-contact-direct{border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:1.1rem 0;min-width:0}
+.lp-contact-direct{border-top:1px solid var(--ink);padding:1.1rem 0 0;min-width:0}
 .lp-contact-direct__label{font-size:.85rem;line-height:1.4;color:var(--muted);margin:0 0 .4rem}
 .lp-contact-direct__mail{display:inline-block;font-family:var(--display);font-weight:600;font-size:clamp(1.4rem,2.2vw,1.85rem);line-height:1.1;letter-spacing:-.02em;color:var(--ink);border-bottom:1px solid var(--ink);min-height:44px;padding:.5rem 0;overflow-wrap:anywhere}
 .lp-contact-direct__mail:hover{color:var(--accent);border-color:var(--accent)}
