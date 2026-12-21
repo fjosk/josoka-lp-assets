@@ -159,8 +159,8 @@ var proofData=[{w:127.8,s:23.8,sl:3.0},{w:126.8,s:33.7,sl:5.3},{w:128.5,s:43.9,s
       var r=proofGrid.getBoundingClientRect();
       syncProof(clamp01((vh*0.95-r.top)/(vh*0.83)));
     }
-    if(arch && archSec && !arch.classList.contains('is-visible') && wholeVisible(archSec)) arch.classList.add('is-visible');
-    if(b2b && b2bSec && !b2b.classList.contains('is-visible') && wholeVisible(b2bSec)) b2b.classList.add('is-visible');
+    if(arch && archSec) arch.classList.toggle('is-visible',wholeVisible(archSec));
+    if(b2b && b2bSec) b2b.classList.toggle('is-visible',wholeVisible(b2bSec));
     if(cascadeCards.length && cascadeTitle){
       var tr=cascadeTitle.getBoundingClientRect();
       var cp2=clamp01((vh-tr.top)/vh);

@@ -62,7 +62,7 @@ body.home .wp-site-blocks,body.home main,body.home .entry-content,body.home .wp-
 .lp-metric{padding:1rem 1.1rem;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;gap:.5rem}
 .lp-metric:nth-child(odd){border-right:1px solid var(--line)}
 .lp-metric:nth-child(-n+2){border-bottom:1px solid var(--line)}
-.lp-metric__label{font-family:var(--body);font-size:12px;color:var(--muted)}
+.lp-metric__label{font-family:var(--body);font-size:11px;color:var(--muted);white-space:nowrap}
 .lp-metric__value{font-family:var(--mono);font-size:clamp(1.25rem,2vw,1.6rem);font-weight:600;letter-spacing:-.02em;line-height:1;color:var(--ink);white-space:nowrap}
 .lp-metric__value small{font-family:var(--mono);font-size:.64em;font-weight:400;color:var(--muted)}
 .lp-arch{border:0;padding:clamp(1.4rem,3.5vw,2.6rem) 0;margin-top:clamp(2rem,4vw,3.2rem)}
@@ -145,7 +145,7 @@ body.home .wp-site-blocks,body.home main,body.home .entry-content,body.home .wp-
 .lp-chart .lp-axis{font-size:7px}
 .lp-chart-line{stroke-width:1.2}
 .lp-chart-dot{r:2}
-.lp-metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1.2rem,3vw,2.4rem);border:0;background:transparent;margin-top:clamp(1.4rem,2.5vw,2rem)}
+.lp-metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.9rem,1.8vw,1.5rem);border:0;background:transparent;margin-top:clamp(1.4rem,2.5vw,2rem);padding-left:8.0769%;padding-right:3.8462%}
 .lp-metric{border:0!important;padding:0;min-height:0;justify-content:flex-start;gap:.45rem}
 @media(max-width:900px){.lp-chart .lp-axis{font-size:12px}.lp-chart .lp-gridline{stroke-width:1}.lp-chart-line{stroke-width:1.8}.lp-chart-dot{r:3.5}.lp-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.lp-proof__photo{width:100%;height:auto;min-height:360px;aspect-ratio:4/5}}
 @media(prefers-reduced-motion:reduce){.js .lp-hero__copy .lp-actions,.js .lp-hero__visual .lp-ops,.js .lp-b2b__card{opacity:1!important;transform:none!important}.js .lp-chart-line,.js .lp-conn__line{stroke-dashoffset:0!important}.js .lp-chart-area,.js .lp-conn__arrow,.js .lp-chart-dot{opacity:1!important}.js .lp-node{opacity:1!important;transform:none!important}.lp-logos__track{animation:none!important;width:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.lp-logos__dup{display:none!important}}
