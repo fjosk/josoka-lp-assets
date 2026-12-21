@@ -5,6 +5,7 @@ Shared, per-page assets for the Josoka playground static pages (landing, Work).
 - `core.css` / `core.js`: shared tokens, base, nav, buttons, footer, progress bar, section rail, reveal observer, CTA visibility, shared loader, and shared month/date helpers (`LP.monthLabel`, `LP.shiftMonth`, `LP.fetchAllDates`, `LP.bindMonthsToggle`).
 - `home.css` / `home.js`: landing-page-only layout, proof chart, parallax, cascade, live blog stats (WP REST). No loader code.
 - `work.css`: Work-page-only layout.
+- `rail.css`: shared monthly archive rail styles for Blog, Notes, and single post.
 - `anim-idle.webp`, `anim-wave.webp`: Bara frames copied from josoka.com.
 - `josoka-mascot.png`, `josoka-favicon.png`: flame silhouette copied from josoka.com.
 

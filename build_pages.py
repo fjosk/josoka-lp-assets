@@ -42,6 +42,7 @@ for page in PAGES:
             "contact": "contact.css", "tip": "tip.css",
         }[page],
         "preload_assets": preload_script(page),
+        "page_css_extra": '<link rel="stylesheet" href="__LP_BASE__/rail.css">' if page in ("blog", "notes") else "",
         "preload_work": '<link rel="preload" as="style" href="__LP_BASE__/work.css">' if page == "landing" else "",
         "page_script": {
             "landing": '<script src="__LP_BASE__/home.js" defer></script>',

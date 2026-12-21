@@ -1,0 +1,15 @@
+/* Shared monthly archive rail: archive pages and single post view. */
+.jsk-months-toggle{display:none}
+.jsk-archive-rail .lp-rail__months,.jsk-single-rail .lp-rail__months{display:flex;flex-direction:column;gap:.85rem;align-items:flex-start;max-height:calc(100vh - 160px);max-height:calc(100dvh - 160px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:4px}
+@media(max-width:1439px){
+  .lp-rail.jsk-archive-rail,.lp-rail.jsk-single-rail{display:flex;position:static;left:auto;top:auto;transform:none;z-index:auto;border-left:0;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:.55rem 0;margin:0 auto;width:min(1036px,calc(100% - 2rem));gap:0;font-size:12px;line-height:1.4}
+  .jsk-archive-rail .jsk-months-toggle,.jsk-single-rail .jsk-months-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:0;padding:.2rem 0;font-family:var(--body);font-size:12px;line-height:1.4;letter-spacing:.02em;color:var(--ink);cursor:pointer;text-align:left}
+  .jsk-months-toggle span{font-family:var(--mono);font-size:14px;color:var(--accent)}
+  .jsk-archive-rail .lp-rail__months,.jsk-single-rail .lp-rail__months{display:none;width:100%;max-height:50vh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;gap:.7rem;padding:.65rem 0 .2rem;margin:0}
+  .jsk-archive-rail.is-open .lp-rail__months,.jsk-single-rail.is-open .lp-rail__months{display:flex}
+}
+.jsk-archive-rail .lp-rail__months,.jsk-single-rail .lp-rail__months{scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
+.jsk-archive-rail .lp-rail__months::-webkit-scrollbar,.jsk-single-rail .lp-rail__months::-webkit-scrollbar{width:8px}
+.jsk-archive-rail .lp-rail__months::-webkit-scrollbar-track,.jsk-single-rail .lp-rail__months::-webkit-scrollbar-track{background:transparent}
+.jsk-archive-rail .lp-rail__months::-webkit-scrollbar-thumb,.jsk-single-rail .lp-rail__months::-webkit-scrollbar-thumb{background:var(--accent);border:0;border-radius:0}
+.jsk-archive-rail .lp-rail__months::-webkit-scrollbar-thumb:hover,.jsk-single-rail .lp-rail__months::-webkit-scrollbar-thumb:hover{background:var(--accent-bright)}
