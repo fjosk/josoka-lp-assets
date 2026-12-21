@@ -15,23 +15,26 @@
   window.addEventListener('resize',schedule);
   var revealEls=root.querySelectorAll('[data-reveal],[data-proof]');
   var cta=root.querySelector('.lp-cta');
-  function toggleReveals(){
+  function setP(el,p){
+    el.style.setProperty('--rp',p.toFixed(3));
+    el.style.setProperty('--rpy',((1-p)*18).toFixed(2)+'px');
+    el.style.setProperty('--rpx',((p-1)*105).toFixed(2)+'%');
+    el.style.setProperty('--rps',(0.96+0.04*p).toFixed(3));
+    el.classList.toggle('is-visible',p>=1);
+  }
+  function scrub(){
     var vh=window.innerHeight||1;
     revealEls.forEach(function(el){
       var r=el.getBoundingClientRect();
-      var top=Math.max(r.top,0), bottom=Math.min(r.bottom,vh*0.94);
-      var vis=Math.max(0,bottom-top);
-      var ratio=vis/Math.min(r.height||1,vh*0.94);
-      var inView=ratio>=0.14;
-      if(!up){ if(inView) el.classList.add('is-visible'); }
-      else if(r.top>=vh){ el.classList.remove('is-visible'); }
+      setP(el,clamp01((vh*0.94-r.top)/(vh*0.52)));
     });
+    if(cta){ var cr=cta.getBoundingClientRect(); setP(cta,clamp01((vh*0.94-cr.top)/(vh*0.52))); }
   }
   if(reduce){
     revealEls.forEach(function(el){ el.classList.add('is-visible'); });
     if(cta) cta.classList.add('is-visible');
   } else {
-    onScroll(toggleReveals);
+    onScroll(scrub);
   }
   var railLinks=Array.prototype.slice.call(root.querySelectorAll('.lp-rail a'));
   var sections=railLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
@@ -50,8 +53,57 @@
     var y=window.scrollY||document.documentElement.scrollTop||0;
     var docH=document.documentElement.scrollHeight-window.innerHeight;
     if(progressBar) progressBar.style.transform='scaleX('+(docH>0?clamp01(y/docH):0)+')';
-    if(cta){ var cr=cta.getBoundingClientRect(); var vh=window.innerHeight||1; if(!up){ if(cr.top<vh*0.85 && cr.bottom>0) cta.classList.add('is-visible'); } else if(cr.top>=vh){ cta.classList.remove('is-visible'); } }
   });
+
+  function cleanTxt(html){ var d=document.createElement('div'); d.innerHTML=html||''; return (d.textContent||'').replace(/\s+/g,' ').trim(); }
+  function loadExcerpts(){
+    var box=root.querySelector('[data-excerpts]'); if(!box||!window.fetch) return;
+    var apiLink=document.querySelector('link[rel="https://api.w.org/"]');
+    var api=apiLink?apiLink.href:(location.origin+'/website_d32ed8a1/wp-json/');
+    if(api.charAt(api.length-1)!=='/') api+='/';
+    Promise.all([
+      fetch(api+'wp/v2/categories?slug=notes&_fields=id,slug,name').then(function(r){ return r.json(); }),
+      fetch(api+'wp/v2/categories?slug=health-log&_fields=id,slug,name').then(function(r){ return r.json(); })
+    ]).then(function(cats){
+      var map={}, ids=[];
+      cats.forEach(function(arr){ (arr||[]).forEach(function(c){ map[c.id]=c; ids.push(c.id); }); });
+      if(!ids.length) throw new Error('no categories');
+      return fetch(api+'wp/v2/posts?categories='+ids.join(',')+'&per_page=12&orderby=date&order=desc&_fields=id,date,title,excerpt,link,categories').then(function(r){ return r.json(); });
+    }).then(function(posts){
+      if(!Array.isArray(posts)||!posts.length) return;
+      var picked=[], used={};
+      posts.forEach(function(p){ var d=(p.date||'').slice(0,10); if(picked.length<3&&!used[d]){ picked.push(p); used[d]=1; } });
+      if(picked.length<3) posts.forEach(function(p){ if(picked.length<3&&picked.indexOf(p)<0) picked.push(p); });
+      function hasCat(p,slug){ return (p.categories||[]).some(function(id){ return map[id]&&map[id].slug===slug; }); }
+      if(picked.length===3){
+        var hasNote=picked.some(function(p){ return hasCat(p,'notes'); }), hasLog=picked.some(function(p){ return hasCat(p,'health-log'); });
+        if(!hasNote||!hasLog){
+          var alt=posts.filter(function(p){ return picked.indexOf(p)<0 && hasCat(p,!hasNote?'notes':'health-log'); })[0];
+          if(alt){ picked[picked.length-1]=alt; picked.sort(function(a,b){ return (b.date||'').localeCompare(a.date||''); }); }
+        }
+      }
+      box.textContent='';
+      picked.slice(0,3).forEach(function(p){
+        var a=document.createElement('a'); a.className='lp-excerpt'; a.href=p.link||'/website_d32ed8a1/blog/';
+        var meta=document.createElement('span'); meta.className='lp-excerpt__meta';
+        var tag=document.createElement('span'); tag.className='lp-excerpt__tag';
+        var cat=null; (p.categories||[]).some(function(id){ if(map[id]){ cat=map[id]; return true; } });
+        tag.textContent=cat&&cat.slug==='notes'?'Notes':'Health log';
+        var time=document.createElement('time'); time.dateTime=(p.date||'').slice(0,10);
+        var parts=(p.date||'').slice(0,10).split('-');
+        if(parts.length===3){ time.textContent=new Date(Date.UTC(+parts[0],+parts[1]-1,+parts[2])).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}); }
+        meta.appendChild(tag); meta.appendChild(time);
+        var h=document.createElement('h3'); h.className='lp-excerpt__title'; h.textContent=cleanTxt(p.title&&p.title.rendered);
+        var txt=cleanTxt(p.excerpt&&p.excerpt.rendered).replace(/\s*\[\u2026\]\s*$/,'');
+        if(txt.length>155) txt=txt.slice(0,152).replace(/\s+\S*$/,'')+'\u2026';
+        var ex=document.createElement('p'); ex.className='lp-excerpt__text'; ex.textContent=txt;
+        a.appendChild(meta); a.appendChild(h); a.appendChild(ex); box.appendChild(a);
+      });
+      box.hidden=!box.children.length;
+      if(window.LP&&LP.refresh) LP.refresh();
+    }).catch(function(){});
+  }
   window.LP={root:root,reduce:reduce,clamp01:clamp01,wholeVisible:wholeVisible,onScroll:onScroll,refresh:runScroll};
   runScroll();
+  loadExcerpts();
 })();
