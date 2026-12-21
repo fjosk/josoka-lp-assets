@@ -23,8 +23,9 @@
       var vis=Math.max(0,bottom-top);
       var ratio=vis/Math.min(r.height||1,vh*0.94);
       var inView=ratio>=0.14;
-      if(!up){ if(inView) el.classList.add('is-visible'); }
+      if(!up){ if(inView || r.bottom<=0) el.classList.add('is-visible'); }
       else if(r.top>=vh){ el.classList.remove('is-visible'); }
+      else { el.classList.add('is-visible'); }
     });
   }
   if(reduce){
@@ -50,7 +51,7 @@
     var y=window.scrollY||document.documentElement.scrollTop||0;
     var docH=document.documentElement.scrollHeight-window.innerHeight;
     if(progressBar) progressBar.style.transform='scaleX('+(docH>0?clamp01(y/docH):0)+')';
-    if(cta){ var cr=cta.getBoundingClientRect(); var vh=window.innerHeight||1; if(!up){ if(cr.top<vh*0.85 && cr.bottom>0) cta.classList.add('is-visible'); } else if(cr.top>=vh){ cta.classList.remove('is-visible'); } }
+    if(cta){ var cr=cta.getBoundingClientRect(); var vh=window.innerHeight||1; if(!up){ if((cr.top<vh*0.85 && cr.bottom>0) || cr.bottom<=0) cta.classList.add('is-visible'); } else if(cr.top>=vh){ cta.classList.remove('is-visible'); } else { cta.classList.add('is-visible'); } }
   });
 
   function cleanTxt(html){ var d=document.createElement('div'); d.innerHTML=html||''; return (d.textContent||'').replace(/\s+/g,' ').trim(); }
