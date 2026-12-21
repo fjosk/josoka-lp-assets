@@ -11,8 +11,16 @@ body.page-id-74,body.page-id-267{background:var(--paper)!important}
 .lp-archive-hero__count{text-align:right}
 .lp-archive-hero__num{display:block;font-family:var(--display);font-weight:600;font-size:clamp(5rem,14vw,11rem);line-height:.82;letter-spacing:-.05em;color:var(--accent)}
 .lp-archive-hero__unit{display:block;font-family:var(--body);font-size:.92rem;color:var(--muted);margin-top:.5rem}
+.jsk-archive-rail .lp-rail__months{display:flex;flex-direction:column;gap:.85rem;align-items:flex-start}
+.jsk-archive-rail button{appearance:none;background:none;border:0;padding:0;cursor:pointer;font:inherit;line-height:1.3;color:var(--muted);opacity:.55;display:flex;align-items:center;gap:.45rem;text-align:left;transition:opacity .2s ease,color .2s ease}
+.jsk-archive-rail button::before{content:"";width:5px;height:5px;border:1px solid currentColor;display:inline-block;flex:0 0 auto;transition:background-color .2s ease,border-color .2s ease}
+.jsk-archive-rail button:hover{opacity:.9}
+.jsk-archive-rail button.is-active{color:var(--accent);opacity:1}
+.jsk-archive-rail button.is-active::before{background:var(--accent-bright);border-color:var(--accent-bright)}
+.jsk-archive-rail button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.jsk-archive-rail button:disabled{opacity:.35;cursor:default}
 .lp-archive-section{padding-top:1rem;padding-bottom:clamp(4rem,7vw,6rem)}
-.lp-archive{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(1.4rem,3vw,2.4rem);align-items:start}
+.lp-archive{display:block}
 .lp-archive__side{position:sticky;top:98px}
 .lp-archive__label{font-family:var(--body);font-size:12px;color:var(--muted);margin:0 0 .75rem;font-weight:600}
 .lp-archive__months{display:flex;flex-direction:column;gap:.15rem;align-items:flex-start}

@@ -2,7 +2,7 @@
   'use strict';
   var root=document.querySelector('[data-archive]'); if(!root) return;
   var grid=root.querySelector('[data-archive-grid]');
-  var monthsBox=root.querySelector('[data-archive-months]');
+  var monthsBox=document.querySelector('[data-archive-months]');
   var statusEl=root.querySelector('[data-archive-status]');
   var sentinel=root.querySelector('[data-archive-sentinel]');
   var countEl=document.querySelector('[data-archive-count]');

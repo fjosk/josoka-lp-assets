@@ -19,7 +19,7 @@
     })
     .then(function(cat){
       var isNote=cat.slug==='note';
-      var page=isNote?'/website_d32ed8a1/note/?v=4':'/website_d32ed8a1/blog/?v=4';
+      var page=isNote?'/website_d32ed8a1/note/?v=5':'/website_d32ed8a1/blog/?v=5';
       var active=document.querySelector('.lp-nav__links a[href^="'+(isNote?'/website_d32ed8a1/note/':'/website_d32ed8a1/blog/')+'"]');
       if(active) active.setAttribute('aria-current','page');
       var current=String(cat.date||'').slice(0,7);

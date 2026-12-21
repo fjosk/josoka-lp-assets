@@ -2,6 +2,11 @@
 <div class="jsk-lp lp-archive-page">
 {{>progress}}
 {{>loader}}
+<nav class="lp-rail jsk-archive-rail" aria-label="Archive by month">
+  <div class="lp-rail__months" data-archive-months>
+    <button type="button" data-month="" class="is-active">All posts</button>
+  </div>
+</nav>
 {{>nav}}
 
 <main>
@@ -20,13 +25,6 @@
 
 <section class="lp-section lp-archive-section" id="archive">
   <div class="lp-wrap lp-archive" data-archive data-category="blog">
-    <aside class="lp-archive__side">
-      <p class="lp-archive__label">By month</p>
-      <nav class="lp-archive__months" data-archive-months aria-label="Archive by month">
-        <button type="button" data-month="" class="is-active">All posts</button>
-      </nav>
-      <noscript><p class="lp-archive__noscript">Browse <a href="/website_d32ed8a1/category/blog/">the blog archive</a>.</p></noscript>
-    </aside>
     <div class="lp-archive__main">
       <div class="lp-archive__grid" data-archive-grid aria-live="polite">
         <article class="lp-post-skeleton" aria-hidden="true"><div class="lp-post-skeleton__thumb"></div><div class="lp-post-skeleton__line lp-post-skeleton__line--short"></div><div class="lp-post-skeleton__line lp-post-skeleton__line--title"></div><div class="lp-post-skeleton__line lp-post-skeleton__line--body"></div></article>
