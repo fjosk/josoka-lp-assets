@@ -133,6 +133,7 @@ body.home .wp-site-blocks,body.home main,body.home .entry-content,body.home .wp-
 .lp-loader{position:fixed;inset:0;z-index:9999;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.65rem;opacity:1;transition:opacity .4s ease}
 .lp-loader__num{width:160px;text-align:right;font-family:var(--body);font-weight:600;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .lp-loader__mascot{display:block;width:80px;height:auto;margin-bottom:.35rem;transform-origin:50% 100%;animation:lp-bara-idle 2.8s ease-in-out infinite}
+.lp-loader__mascot.is-waving{animation:none}
 @keyframes lp-bara-idle{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-2px) scale(1.015,.985)}}
 .lp-loader.is-done{opacity:0;pointer-events:none}
 .lp-loader__bar{width:160px;height:2px;background:var(--line);overflow:hidden}
