@@ -75,13 +75,18 @@
       else setStatus('');
       state.loading=false;
       if(window.LP&&LP.refresh) LP.refresh();
-      if(!state.done&&sentinel&&sentinel.getBoundingClientRect().top<=window.innerHeight+800) loadPage();
+      maybeLoad();
     }).catch(function(){
       if(id!==state.req) return;
       state.loading=false;
       setStatus('Could not load posts. Use the WordPress archive link below.');
     });
   }
+  function maybeLoad(){
+    if(!sentinel||state.loading||state.done) return;
+    if(sentinel.getBoundingClientRect().top<=window.innerHeight+120) loadPage();
+  }
+  window.addEventListener('scroll',maybeLoad,{passive:true});
   fetch(api+'/categories?slug='+encodeURIComponent(category)+'&_fields=id,slug',{credentials:'same-origin'}).then(function(r){ return r.json(); }).then(function(cats){
     if(!cats||!cats.length) throw new Error('category missing');
     state.catId=cats[0].id;
@@ -91,15 +96,5 @@
       return r.json();
     }).then(buildMonths).catch(function(){});
     loadPage();
-    if('IntersectionObserver' in window&&sentinel){
-      var io=new IntersectionObserver(function(entries){
-        entries.forEach(function(e){ if(e.isIntersecting) loadPage(); });
-      },{rootMargin:'800px 0px'});
-      io.observe(sentinel);
-    } else {
-      window.addEventListener('scroll',function(){
-        if(sentinel&&sentinel.getBoundingClientRect().top<=window.innerHeight+800) loadPage();
-      },{passive:true});
-    }
   }).catch(function(){ setStatus('Could not load posts. Use the WordPress archive link below.'); });
 })();
