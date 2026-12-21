@@ -1,0 +1,34 @@
+<!-- wp:html -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="__LP_BASE__/core.css">
+<link rel="stylesheet" href="__LP_BASE__/single.css">
+<div class="jsk-lp jsk-single" data-single>
+{{>nav}}
+<nav class="lp-rail jsk-single-rail" aria-label="Archive by month">
+<button type="button" class="jsk-months-toggle" aria-expanded="false">Months <span>+</span></button>
+<div class="lp-rail__months" data-single-months></div>
+</nav>
+ 
+<main class="jsk-single__main">
+<div class="lp-wrap">
+<article class="jsk-single__article">
+<!-- /wp:html -->
+<!-- wp:post-title {"level":1,"className":"jsk-single__title"} /-->
+<!-- wp:group {"className":"jsk-single__meta","layout":{"type":"flex","flexWrap":"wrap"}} -->
+<div class="wp-block-group jsk-single__meta">
+<!-- wp:post-date {"className":"jsk-single__date"} /-->
+<!-- wp:post-terms {"term":"category","className":"jsk-single__term"} /-->
+</div>
+<!-- /wp:group -->
+<!-- wp:post-content {"layout":{"type":"default"}} /-->
+<!-- wp:html -->
+</article>
+</div>
+</main>
+{{>footer}}
+
+<script src="__LP_BASE__/single.js" defer></script>
+</div>
+<!-- /wp:html -->
