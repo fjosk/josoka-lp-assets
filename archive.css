@@ -98,8 +98,8 @@ body.page-id-74,body.page-id-267{background:var(--paper)!important}
   .jsk-archive-rail.is-open .lp-rail__months,.jsk-single-rail.is-open .lp-rail__months{display:flex}
 }
 
-.jsk-archive-rail .lp-rail__months,.jsk-single-rail .lp-rail__months{scrollbar-width:thin;scrollbar-color:var(--accent) var(--line-soft)}
-.jsk-archive-rail .lp-rail__months::-webkit-scrollbar,.jsk-single-rail .lp-rail__months::-webkit-scrollbar{width:7px}
-.jsk-archive-rail .lp-rail__months::-webkit-scrollbar-track,.jsk-single-rail .lp-rail__months::-webkit-scrollbar-track{background:var(--line-soft)}
+.jsk-archive-rail .lp-rail__months,.jsk-single-rail .lp-rail__months{scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
+.jsk-archive-rail .lp-rail__months::-webkit-scrollbar,.jsk-single-rail .lp-rail__months::-webkit-scrollbar{width:8px}
+.jsk-archive-rail .lp-rail__months::-webkit-scrollbar-track,.jsk-single-rail .lp-rail__months::-webkit-scrollbar-track{background:transparent}
 .jsk-archive-rail .lp-rail__months::-webkit-scrollbar-thumb,.jsk-single-rail .lp-rail__months::-webkit-scrollbar-thumb{background:var(--accent);border:0;border-radius:0}
-.jsk-archive-rail .lp-rail__months::-webkit-scrollbar-thumb:hover,.jsk-single-rail .lp-rail__months::-webkit-scrollbar-thumb:hover{background:var(--ink)}
+.jsk-archive-rail .lp-rail__months::-webkit-scrollbar-thumb:hover,.jsk-single-rail .lp-rail__months::-webkit-scrollbar-thumb:hover{background:var(--accent-bright)}

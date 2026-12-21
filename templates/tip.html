@@ -3,29 +3,22 @@
 {{>progress}}
 {{>loader}}
 {{>nav}}
-<main>
-<section class="lp-tip-hero">
-  <div class="lp-wrap lp-tip-hero__grid">
-    <h1 class="lp-h1">Tip <span data-accent>jar</span></h1>
-    <p class="lp-tip-hero__lead">If something here saved you time, you can help cover the cost.</p>
-  </div>
-</section>
-<section class="lp-section lp-tip-pay">
-  <div class="lp-wrap">
-    <p class="lp-body">The whole pipeline runs on DeepSeek credits, one image call per photo, and electricity. Tips go to image API calls and the cost of keeping it running.</p>
+<main class="lp-tip-single">
+  <article class="lp-tip-article">
+    <h1 class="lp-tip-title">Tip <span data-accent>jar</span></h1>
+    <p class="lp-tip-lede">This site runs on DeepSeek credits, image calls, and electricity. If something here saved you time, you can help cover the cost.</p>
     <div class="lp-tip-methods">
-      <article class="lp-tip-method">
-        <h2 class="lp-tip-method__name">Crypto</h2>
-        <p class="lp-tip-method__value"><code>sqowz.eth</code></p>
-      </article>
-      <article class="lp-tip-method">
-        <h2 class="lp-tip-method__name">PayPal</h2>
-        <p class="lp-tip-method__value"><a href="https://paypal.me/fjosk" target="_blank" rel="noopener"><code>@fjosk</code></a></p>
-      </article>
+      <div class="lp-tip-row">
+        <span class="lp-tip-row__label">Ethereum</span>
+        <code class="lp-tip-row__value">sqowz.eth</code>
+      </div>
+      <a class="lp-tip-row" href="https://paypal.me/fjosk" target="_blank" rel="noopener">
+        <span class="lp-tip-row__label">PayPal</span>
+        <span class="lp-tip-row__value">paypal.me/fjosk</span>
+      </a>
     </div>
-    <p class="lp-tip-note">No tiers. No early access. No newsletter.</p>
-  </div>
-</section>
+    <p class="lp-tip-note">Tips go to image API calls and the cost of keeping the pipeline running. No tiers. No early access. No newsletter.</p>
+  </article>
 </main>
 {{>footer}}
 </div>
