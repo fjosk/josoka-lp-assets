@@ -83,6 +83,11 @@
   if(loader){
     var srcs=[], seen={};
     root.querySelectorAll('img').forEach(function(im){ var s=im.getAttribute('src'); if(s && !seen[s]){ seen[s]=1; srcs.push(s); } });
+    /* shortcut: Work image list mirrors templates/work.html; update when Work screenshots change */
+    ['Clipboard_10-22-2026_01-1024x539.png','crypto_backtest_chart.png','josoka_home_clean.png','kaigan-games-1.png','pt-dinakara-putra-logo-1.png','sqowopz_home_clean.png'].forEach(function(name){
+      var s='https://jjw.kkq.mybluehost.me/website_d32ed8a1/wp-content/uploads/2026/12/'+name;
+      if(!seen[s]){ seen[s]=1; srcs.push(s); }
+    });
     var total=srcs.length, done=0;
     if(total){
       srcs.forEach(function(s){ var im=new Image(); im.onload=function(){ done++; if(loaderBar) loaderBar.style.transform='scaleX('+(done/total).toFixed(3)+')'; if(loaderNum) loaderNum.textContent=Math.round(done/total*100)+'%'; if(done>=total) closeLoader(); }; im.onerror=im.onload; im.src=s; });

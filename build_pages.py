@@ -9,6 +9,7 @@ COMPONENTS = ("head", "progress", "nav", "cta", "footer", "scripts")
 PAGE_VARS = {
     "landing": {
         "page_css": "home.css",
+        "preload_work": '<link rel="preload" as="style" href="__LP_BASE__/work.css">',
         "page_script": '<script src="__LP_BASE__/home.js" defer></script>',
         "work_current": "",
         "cta_heading": 'Still reliant on <span data-accent>manual ops?</span>',
@@ -16,6 +17,7 @@ PAGE_VARS = {
     },
     "work": {
         "page_css": "work.css",
+        "preload_work": "",
         "page_script": "",
         "work_current": ' aria-current="page"',
         "cta_heading": 'Still doing it <span data-accent>by hand?</span>',
