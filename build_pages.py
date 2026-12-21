@@ -26,7 +26,7 @@ PAGE_VARS = {
         "preload_work": "",
         "page_script": "",
         "work_current": ' aria-current="page"',
-        "cta_heading": 'Still doing it <span data-accent>by hand?</span>',
+        "cta_heading": 'Still doing <span data-accent>it by hand?</span>',
         "cta_label": "Book a training",
     },
 }
