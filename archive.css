@@ -20,7 +20,7 @@ body.page-id-74,body.page-id-267{background:var(--paper)!important}
 .jsk-archive-rail button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .jsk-archive-rail button:disabled{opacity:.35;cursor:default}
 .lp-archive-section{padding-top:1rem;padding-bottom:clamp(4rem,7vw,6rem)}
-.lp-archive{display:block;max-width:none;margin:0}
+.lp-archive{display:block;max-width:none;margin:0 auto}
 .lp-archive__side{position:sticky;top:98px}
 .lp-archive__label{font-family:var(--body);font-size:12px;color:var(--muted);margin:0 0 .75rem;font-weight:600}
 .lp-archive__months{display:flex;flex-direction:column;gap:.15rem;align-items:flex-start}
