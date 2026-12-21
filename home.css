@@ -115,7 +115,6 @@ body.home .wp-site-blocks,body.home main,body.home .entry-content,body.home .wp-
 .lp-cascade__card--3{left:0;top:0;z-index:1}
 .lp-cascade>figcaption{margin-top:.75rem;font-family:var(--body);font-size:12px;line-height:1.4;color:var(--muted)}
 .lp-cascade__card{will-change:transform,opacity}
-.lp-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2.2rem}
 .lp-actions--hero{margin-top:1.6rem}
 .lp-indexlinks{display:flex;flex-wrap:wrap;gap:.75rem 1.8rem;margin-top:1.4rem;font-family:var(--body);font-size:.95rem}
 .lp-indexlinks a{display:inline-flex;align-items:center;min-height:44px;padding-bottom:.15rem;border-bottom:1px solid var(--line);transition:border-color .18s ease}
