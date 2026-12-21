@@ -61,12 +61,12 @@
     var apiLink=document.querySelector('link[rel="https://api.w.org/"]');
     var api=apiLink?apiLink.href:(location.origin+'/website_d32ed8a1/wp-json/');
     if(api.charAt(api.length-1)!=='/') api+='/';
+    var catMap={}, ids=[];
     Promise.all([
       fetch(api+'wp/v2/categories?slug=notes&_fields=id,slug,name').then(function(r){ return r.json(); }),
       fetch(api+'wp/v2/categories?slug=health-log&_fields=id,slug,name').then(function(r){ return r.json(); })
     ]).then(function(cats){
-      var map={}, ids=[];
-      cats.forEach(function(arr){ (arr||[]).forEach(function(c){ map[c.id]=c; ids.push(c.id); }); });
+      cats.forEach(function(arr){ (arr||[]).forEach(function(c){ catMap[c.id]=c; ids.push(c.id); }); });
       if(!ids.length) throw new Error('no categories');
       return fetch(api+'wp/v2/posts?categories='+ids.join(',')+'&per_page=12&orderby=date&order=desc&_fields=id,date,title,excerpt,link,categories').then(function(r){ return r.json(); });
     }).then(function(posts){
@@ -74,7 +74,7 @@
       var picked=[], used={};
       posts.forEach(function(p){ var d=(p.date||'').slice(0,10); if(picked.length<3&&!used[d]){ picked.push(p); used[d]=1; } });
       if(picked.length<3) posts.forEach(function(p){ if(picked.length<3&&picked.indexOf(p)<0) picked.push(p); });
-      function hasCat(p,slug){ return (p.categories||[]).some(function(id){ return map[id]&&map[id].slug===slug; }); }
+      function hasCat(p,slug){ return (p.categories||[]).some(function(id){ return catMap[id]&&catMap[id].slug===slug; }); }
       if(picked.length===3){
         var hasNote=picked.some(function(p){ return hasCat(p,'notes'); }), hasLog=picked.some(function(p){ return hasCat(p,'health-log'); });
         if(!hasNote||!hasLog){
@@ -87,7 +87,7 @@
         var a=document.createElement('a'); a.className='lp-excerpt'; a.href=p.link||'/website_d32ed8a1/blog/';
         var meta=document.createElement('span'); meta.className='lp-excerpt__meta';
         var tag=document.createElement('span'); tag.className='lp-excerpt__tag';
-        var cat=null; (p.categories||[]).some(function(id){ if(map[id]){ cat=map[id]; return true; } });
+        var cat=null; (p.categories||[]).some(function(id){ if(catMap[id]){ cat=catMap[id]; return true; } });
         tag.textContent=cat&&cat.slug==='notes'?'Notes':'Health log';
         var time=document.createElement('time'); time.dateTime=(p.date||'').slice(0,10);
         var parts=(p.date||'').slice(0,10).split('-');
