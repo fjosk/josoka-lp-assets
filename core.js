@@ -24,7 +24,7 @@
       var ratio=vis/Math.min(r.height||1,vh*0.94);
       var inView=ratio>=0.14;
       if(!up){ if(inView) el.classList.add('is-visible'); }
-      else if(!inView){ el.classList.remove('is-visible'); }
+      else if(r.top>=vh){ el.classList.remove('is-visible'); }
     });
   }
   if(reduce){
