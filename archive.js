@@ -9,11 +9,13 @@
   var category=root.getAttribute('data-category')||'note';
   var perPage=12;
   var initialMonth=(new URLSearchParams(location.search).get('month')||'');
+  var simulateMonths=parseInt(new URLSearchParams(location.search).get('simulate_months')||'0',10)||0;
   var api='/website_d32ed8a1/wp-json/wp/v2';
   var state={catId:0,page:1,totalPages:1,month:'',loading:false,done:false,req:0};
   var monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
 
   function setStatus(msg){ if(statusEl) statusEl.textContent=msg||''; }
+  function shiftMonth(key,delta){ var p=key.split('-'); var d=new Date(Date.UTC(parseInt(p[0],10),parseInt(p[1],10)-1+delta,1)); return d.toISOString().slice(0,7); }
   function monthLabel(key){
     var p=key.split('-'); return monthNames[parseInt(p[1],10)-1]+' '+p[0];
   }
@@ -52,6 +54,10 @@
     monthsBox.textContent='';
     monthsBox.appendChild(makeMonthButton('','All posts',true));
     keys.forEach(function(k){ monthsBox.appendChild(makeMonthButton(k,monthLabel(k),false)); });
+    if(simulateMonths>0){
+      var baseKey=keys.length?keys[keys.length-1]:'2026-12';
+      for(var si=1;si<=simulateMonths;si++){ var sk=shiftMonth(baseKey,-si); monthsBox.appendChild(makeMonthButton(sk,monthLabel(sk),false)); }
+    }
     if(initialMonth && monthsBox.querySelector('[data-month="'+initialMonth+'"]')){
       var active=monthsBox.querySelector('[data-month="'+initialMonth+'"]');
       monthsBox.querySelectorAll('button').forEach(function(x){ x.classList.toggle('is-active',x===active); });
@@ -87,11 +93,12 @@
       if(id!==state.req) return;
       if(countEl&&!isNaN(data.count)) countEl.textContent=data.count.toLocaleString('en-US');
       if(pageNo===1&&grid) grid.textContent='';
-      var frag=document.createDocumentFragment();
+      var frag=document.createDocumentFragment(), added=[];
       data.posts.forEach(function(p){
-        var card=window.LP&&LP.card?LP.card(p):null; if(card) frag.appendChild(card);
+        var card=window.LP&&LP.card?LP.card(p):null; if(card){ card.classList.add('is-enter'); added.push(card); frag.appendChild(card); }
       });
       if(grid) grid.appendChild(frag);
+      if(pageNo>1&&added.length){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ added.forEach(function(c){ c.classList.add('is-in'); }); }); }); }
       state.page=pageNo+1; state.totalPages=data.totalPages;
       if(pageNo>=data.totalPages||!data.posts.length){ state.done=true; if(sentinel) sentinel.hidden=true; setStatus('End of archive.'); }
       else setStatus('');

@@ -5,6 +5,7 @@
   var postId=(document.body.className.match(/postid-(\d+)/)||[])[1];
   var api='/website_d32ed8a1/wp-json/wp/v2';
   var names=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function shiftMonth(key,delta){ var p=key.split('-'); var d=new Date(Date.UTC(parseInt(p[0],10),parseInt(p[1],10)-1+delta,1)); return d.toISOString().slice(0,7); }
   function label(k){ var p=k.split('-'); return names[parseInt(p[1],10)-1]+' '+p[0]; }
   function pad(n){ return n<10?'0'+n:String(n); }
   if(!postId) return;
@@ -30,10 +31,11 @@
         return step(1);
       }
       var isNote=cat.slug==='note';
-      var page=isNote?'/website_d32ed8a1/note/?v=7':'/website_d32ed8a1/blog/?v=7';
+      var page=isNote?'/website_d32ed8a1/note/?v=8':'/website_d32ed8a1/blog/?v=8';
       var active=document.querySelector('.lp-nav__links a[href^="'+(isNote?'/website_d32ed8a1/note/':'/website_d32ed8a1/blog/')+'"]');
       if(active) active.setAttribute('aria-current','page');
       var current=String(cat.date||'').slice(0,7);
+      var simulateMonths=parseInt(new URLSearchParams(location.search).get('simulate_months')||'0',10)||0;
       return fetchAllDates(cat.id)
         .then(function(posts){
           var seen={}, keys=[];
@@ -47,6 +49,13 @@
               if(k===current) a.className='is-active';
               monthsBox.appendChild(a);
             });
+            if(simulateMonths>0){
+              var baseKey=keys.length?keys[keys.length-1]:'2026-12';
+              for(var si=1;si<=simulateMonths;si++){
+                var sk=shiftMonth(baseKey,-si); var sa=document.createElement('a');
+                sa.href=page+'&month='+sk; sa.textContent=label(sk); monthsBox.appendChild(sa);
+              }
+            }
           }
           if(!isNote){
             var content=root.querySelector('.wp-block-post-content');
