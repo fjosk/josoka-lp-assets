@@ -61,6 +61,7 @@ body{overflow-x:clip}
 .lp-cta__excerpts .wp-block-post-excerpt__more-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-size:.8rem;font-weight:500}
 .js .lp-cta__h,.js .lp-cta .lp-actions,.js .lp-cta__alt,.js .lp-cta__excerpts{opacity:0;transform:translateY(18px);transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .95s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0s)}
 .js .lp-cta.is-visible .lp-cta__h,.js .lp-cta.is-visible .lp-actions,.js .lp-cta.is-visible .lp-cta__alt,.js .lp-cta.is-visible .lp-cta__excerpts{opacity:1;transform:none}
+.lp-preloaded .lp-loader{display:none!important}
 .lp-loader{position:fixed;inset:0;z-index:9999;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.65rem;opacity:1;transition:opacity .4s ease}
 .lp-loader__num{width:160px;text-align:right;font-family:var(--body);font-weight:600;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .lp-loader__mascot{display:block;width:80px;height:auto;margin-bottom:.35rem;transform-origin:50% 100%;animation:lp-bara-idle 2.8s ease-in-out infinite}
