@@ -8,12 +8,14 @@ BASE = sys.argv[1] if len(sys.argv) > 1 else "lp"
 OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "dist"
 OUT.mkdir(parents=True, exist_ok=True)
 COMPONENTS = ("head", "progress", "loader", "nav", "cta", "footer", "scripts")
-STATIC_IMGS = sorted(set(src for f in (ROOT / "templates").glob("*.html") for src in re.findall(r'src="([^"]+)"', f.read_text())))
-REQUIRED_INCLUDES = ("head", "progress", "loader", "nav", "cta", "footer", "scripts")
+def page_imgs(page):
+    return sorted(set(re.findall(r'src="([^"]+)"', (ROOT / "templates" / f"{page}.html").read_text())))
+PAGE_STATIC = {page: page_imgs(page) for page in ("landing", "work", "blog", "notes")}
+REQUIRED_INCLUDES = ("head", "progress", "loader", "nav", "footer", "scripts")
 PAGE_VARS = {
     "landing": {
         "page_css": "home.css",
-        "preload_assets": '<script>window.LP_PRELOAD=' + json.dumps(STATIC_IMGS) + ';try{if(sessionStorage.getItem("lp_preloaded")==="1")document.documentElement.classList.add("lp-preloaded")}catch(e){}</script>',
+        "preload_assets": '<script>window.LP_PRELOAD=' + json.dumps(PAGE_STATIC["landing"]) + ';try{if(sessionStorage.getItem("lp_preloaded")==="1")document.documentElement.classList.add("lp-preloaded")}catch(e){}</script>',
         "preload_work": '<link rel="preload" as="style" href="__LP_BASE__/work.css">',
         "page_script": '<script src="__LP_BASE__/home.js" defer></script>',
         "work_current": "",
@@ -24,7 +26,7 @@ PAGE_VARS = {
     },
     "work": {
         "page_css": "work.css",
-        "preload_assets": '<script>window.LP_PRELOAD=' + json.dumps(STATIC_IMGS) + ';try{if(sessionStorage.getItem("lp_preloaded")==="1")document.documentElement.classList.add("lp-preloaded")}catch(e){}</script>',
+        "preload_assets": '<script>window.LP_PRELOAD=' + json.dumps(PAGE_STATIC["work"]) + ';try{if(sessionStorage.getItem("lp_preloaded")==="1")document.documentElement.classList.add("lp-preloaded")}catch(e){}</script>',
         "preload_work": "",
         "page_script": "",
         "work_current": ' aria-current="page"',
@@ -35,7 +37,7 @@ PAGE_VARS = {
     },
     "blog": {
         "page_css": "archive.css",
-        "preload_assets": '<script>window.LP_PRELOAD=' + json.dumps(STATIC_IMGS) + ';try{if(sessionStorage.getItem("lp_preloaded")==="1")document.documentElement.classList.add("lp-preloaded")}catch(e){}</script>',
+        "preload_assets": '<script>window.LP_PRELOAD=' + json.dumps(PAGE_STATIC["blog"]) + ';try{if(sessionStorage.getItem("lp_preloaded")==="1")document.documentElement.classList.add("lp-preloaded")}catch(e){}</script>',
         "preload_work": "",
         "page_script": '<script src="__LP_BASE__/archive.js" defer></script>',
         "work_current": "",
@@ -46,7 +48,7 @@ PAGE_VARS = {
     },
     "notes": {
         "page_css": "archive.css",
-        "preload_assets": '<script>window.LP_PRELOAD=' + json.dumps(STATIC_IMGS) + ';try{if(sessionStorage.getItem("lp_preloaded")==="1")document.documentElement.classList.add("lp-preloaded")}catch(e){}</script>',
+        "preload_assets": '<script>window.LP_PRELOAD=' + json.dumps(PAGE_STATIC["notes"]) + ';try{if(sessionStorage.getItem("lp_preloaded")==="1")document.documentElement.classList.add("lp-preloaded")}catch(e){}</script>',
         "preload_work": "",
         "page_script": '<script src="__LP_BASE__/archive.js" defer></script>',
         "work_current": "",

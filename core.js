@@ -136,7 +136,7 @@
   }
   if(loader){
     var srcs=[], seen={};
-    root.querySelectorAll('img').forEach(function(im){ var s=im.getAttribute('src'); if(s && !seen[s]){ seen[s]=1; srcs.push(s); } });
+    root.querySelectorAll('img').forEach(function(im){ if(im.closest('[data-archive-grid]')) return; var s=im.getAttribute('src'); if(s && !seen[s]){ seen[s]=1; srcs.push(s); } });
     (window.LP_PRELOAD||[]).forEach(function(s){ if(s && !seen[s]){ seen[s]=1; srcs.push(s); } });
     var waveSrc=loaderMascot?loaderMascot.getAttribute('data-wave'):''; if(waveSrc && !seen[waveSrc]){ seen[waveSrc]=1; srcs.push(waveSrc); }
     var jobs=srcs.map(function(s){ return new Promise(function(resolve){ var im=new Image(); im.onload=resolve; im.onerror=resolve; im.src=s; }); });
