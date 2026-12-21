@@ -10,7 +10,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 COMPONENTS = ("head", "progress", "loader", "nav", "cta", "footer", "scripts")
 def page_imgs(page):
     return sorted(set(re.findall(r'src="([^"]+)"', (ROOT / "templates" / f"{page}.html").read_text())))
-PAGE_STATIC = {page: page_imgs(page) for page in ("landing", "work", "blog", "notes")}
+PAGE_STATIC = {page: page_imgs(page) for page in ("landing", "work", "blog", "notes", "product")}
 REQUIRED_INCLUDES = ("head", "progress", "loader", "nav", "footer", "scripts")
 PAGE_VARS = {
     "landing": {
@@ -21,6 +21,7 @@ PAGE_VARS = {
         "work_current": "",
         "blog_current": "",
         "notes_current": "",
+        "product_current": "",
         "cta_heading": 'Still reliant on <span data-accent>manual ops?</span>',
         "cta_label": "Send the brief",
     },
@@ -32,6 +33,7 @@ PAGE_VARS = {
         "work_current": ' aria-current="page"',
         "blog_current": "",
         "notes_current": "",
+        "product_current": "",
         "cta_heading": 'Still doing <span data-accent>it by hand?</span>',
         "cta_label": "Book a training",
     },
@@ -43,6 +45,7 @@ PAGE_VARS = {
         "work_current": "",
         "blog_current": ' aria-current="page"',
         "notes_current": "",
+        "product_current": "",
         "cta_heading": 'Still reliant on <span data-accent>manual ops?</span>',
         "cta_label": "Send the brief",
     },
@@ -54,11 +57,24 @@ PAGE_VARS = {
         "work_current": "",
         "blog_current": "",
         "notes_current": ' aria-current="page"',
+        "product_current": "",
         "cta_heading": 'Still reliant on <span data-accent>manual ops?</span>',
         "cta_label": "Send the brief",
     },
+    "product": {
+        "page_css": "product.css",
+        "preload_assets": '<script>window.LP_PRELOAD=' + json.dumps(PAGE_STATIC["product"]) + ';try{if(sessionStorage.getItem("lp_preloaded")==="1")document.documentElement.classList.add("lp-preloaded")}catch(e){}</script>',
+        "preload_work": "",
+        "page_script": "",
+        "work_current": "",
+        "blog_current": "",
+        "notes_current": "",
+        "product_current": ' aria-current="page"',
+        "cta_heading": "",
+        "cta_label": "",
+    },
 }
-for page in ("landing", "work", "blog", "notes"):
+for page in ("landing", "work", "blog", "notes", "product"):
     html = (ROOT / "templates" / f"{page}.html").read_text()
     missing = [n for n in REQUIRED_INCLUDES if "{{>" + n + "}}" not in html]
     if missing:
