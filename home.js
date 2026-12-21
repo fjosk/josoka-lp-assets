@@ -108,23 +108,25 @@ var proofData=[{w:127.8,s:23.8,sl:3.0},{w:126.8,s:33.7,sl:5.3},{w:128.5,s:43.9,s
     var n=proofData.length; var idx=p*(n-1); var i=Math.min(n-2,Math.floor(idx)); var f=idx-i;
     var a=proofData[i], b=proofData[i+1];
     var w=a.w+(b.w-a.w)*f, s=a.s+(b.s-a.s)*f, sl=a.sl+(b.sl-a.sl)*f;
-    var lost=w-proofData[0].w;
+    var lost=134-w;
     if(metricEls.weight) metricEls.weight.textContent=w.toFixed(1);
-    if(metricEls.lost) metricEls.lost.textContent=(Math.abs(lost)<0.05?0:lost).toFixed(1);
+    if(metricEls.lost) metricEls.lost.textContent=lost.toFixed(1);
     if(metricEls.steps) metricEls.steps.textContent=s.toFixed(1);
     if(metricEls.sleep) metricEls.sleep.textContent=sl.toFixed(1);
   }
   function loadHealthStats(){
     if(!window.fetch) return;
     var rest=wpRoot();
-    fetch(rest+'wp/v2/categories?slug=health-log&_fields=id')
+    fetch(rest+'wp/v2/categories?slug=health-log&_fields=id,count')
       .then(function(r){ if(!r.ok) throw new Error('cat'); return r.json(); })
       .then(function(cats){
         if(!cats || !cats.length) return;
         return fetch(rest+'wp/v2/posts?categories='+encodeURIComponent(cats[0].id)+'&per_page=1&_fields=id,date,content')
-          .then(function(r){ if(!r.ok) throw new Error('post'); return r.json(); });
+          .then(function(r){ if(!r.ok) throw new Error('post'); return r.json(); })
+          .then(function(posts){ return {cats:cats,posts:posts}; });
       })
-      .then(function(posts){
+      .then(function(res){
+        var cats=res.cats, posts=res.posts;
         if(!posts || !posts.length) return;
         var doc=new DOMParser().parseFromString(posts[0].content.rendered,'text/html');
         var vals={};
@@ -132,11 +134,14 @@ var proofData=[{w:127.8,s:23.8,sl:3.0},{w:126.8,s:33.7,sl:5.3},{w:128.5,s:43.9,s
           var l=el.querySelector('.l'), v=el.querySelector('.v');
           if(l&&v) vals[l.textContent.trim().toLowerCase()]=v.textContent.trim();
         });
-        var w=parseFloat((vals.weight||'').replace(/[^0-9.]/g,''));
-        var st=parseFloat((vals.steps||'').replace(/[^0-9.]/g,''));
-        var sl=parseFloat((vals.sleep||'').replace(/[^0-9.]/g,''));
+        var num=function(s){ return parseFloat((s||'').replace(/[^0-9.+-]/g,'')); };
+        var w=num(vals.weight), st=num(vals.steps), sl=num(vals.sleep);
         if(!isFinite(w)||!isFinite(st)||!isFinite(sl)) return;
         proofData[proofData.length-1]={w:w,s:st/1000,sl:sl};
+        if(metricEls.kcal) metricEls.kcal.textContent=(isFinite(num(vals['kcal total']))?num(vals['kcal total']):0).toLocaleString('en-US');
+        if(metricEls.deficit) metricEls.deficit.textContent=(isFinite(num(vals['kcal deficit']))?num(vals['kcal deficit']):0).toLocaleString('en-US');
+        if(metricEls.delta && isFinite(num(vals['since yesterday']))){ var d=num(vals['since yesterday']); metricEls.delta.textContent=(d>=0?'+':'')+d.toFixed(1); }
+        if(metricEls.days) metricEls.days.textContent=String(cats[0].count||'');
         LP.refresh();
       }).catch(function(){});
   }
