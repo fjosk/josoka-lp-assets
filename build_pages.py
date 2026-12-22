@@ -72,7 +72,7 @@ LANG = {
     "en": {
         "nav_aria": "Primary", "work": "Work", "blog": "Blog", "note": "Notes",
         "product": "Product", "contact": "Contact", "footer_social": "Social",
-        "footer_blog": "Blog", "footer_tip": "Support", "cta_alt": "Or read the blog first:",
+        "footer_tip": "Support", "cta_alt": "Or read the blog first:",
         "archive_rail_aria": "Archive by month", "months": "Months", "all": "All posts",
         "unit": "entries", "loading": "Loading posts&hellip;", "switch": "ID",
         "lang_code": "id", "lang_aria": "Baca dalam Bahasa Indonesia",
@@ -80,7 +80,7 @@ LANG = {
     "id": {
         "nav_aria": "Utama", "work": "Karya", "blog": "Blog", "note": "Catatan",
         "product": "Produk", "contact": "Kontak", "footer_social": "Sosial",
-        "footer_blog": "Blog", "footer_tip": "Dukung", "cta_alt": "Atau baca blog dulu:",
+        "footer_tip": "Dukung", "cta_alt": "Atau baca blog dulu:",
         "archive_rail_aria": "Arsip per bulan", "months": "Bulan", "all": "Semua post",
         "unit": "entri", "loading": "Memuat tulisan&hellip;", "switch": "EN",
         "lang_code": "en", "lang_aria": "Read in English",
@@ -119,7 +119,6 @@ def route_vars(key, lang):
         "nav_note_label": words["note"], "nav_product_label": words["product"],
         "nav_contact_label": words["contact"],
         "footer_social_label": words["footer_social"],
-        "footer_blog": prefix + "/blog/?v=__V__", "footer_blog_label": words["footer_blog"],
         "footer_tip": prefix + "/tip/?v=__V__", "footer_tip_label": words["footer_tip"],
         "cta_contact": prefix + "/contact/", "cta_blog": prefix + "/blog/?v=__V__",
         "cta_alt": words["cta_alt"],
