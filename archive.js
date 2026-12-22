@@ -32,7 +32,7 @@
   }
   function resetList(){
     if(!monthsBox) return;
-    state.page=1; state.totalPages=1; state.done=false; state.req++;
+    state.page=1; state.totalPages=1; state.done=false; state.loading=false; state.req++;
     if(grid) grid.textContent='';
     if(sentinel) sentinel.hidden=false;
     loadPage();
