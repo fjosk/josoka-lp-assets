@@ -57,6 +57,8 @@
     },{rootMargin:'-35% 0px -55% 0px',threshold:0});
     sections.forEach(function(el){ railIO.observe(el); });
   }
+  var yearEl=root.querySelector('[data-copyright-year]');
+  if(yearEl) yearEl.textContent=String(new Date().getFullYear());
   var progressBar=root.querySelector('.lp-progress__bar');
   onScroll(function(){
     var y=window.scrollY||document.documentElement.scrollTop||0;

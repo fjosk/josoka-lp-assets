@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build Josoka LP pages and the single-post template from shared components."""
 from pathlib import Path
+from datetime import datetime
 import json
 import re
 import sys
@@ -107,6 +108,7 @@ def route_vars(key, lang):
     prefix = SITE + ("/id" if lang == "id" else "")
     return {
         "media_base": MEDIA_BASE,
+        "copyright_year": str(datetime.now().year),
         "lang_attr": ' data-lang="id"' if lang == "id" else "",
         "nav_home": prefix + "/?v=__V__",
         "nav_work": prefix + "/work/",
