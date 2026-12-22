@@ -23,6 +23,7 @@
 .jsk-single__article .wp-block-post-content blockquote{border-left:2px solid var(--accent);margin:1.8rem 0;padding:.1rem 0 .1rem 1.2rem;font-size:1.15rem;color:var(--ink)}
 .jsk-single__article .wp-block-post-content ul,.jsk-single__article .wp-block-post-content ol{padding-left:1.25rem;margin:0 0 1.25rem}
 .jsk-single__article .wp-block-post-content li{margin-bottom:.45rem}
+.jsk-single__article .wp-block-post-content .wrap .hero{display:none}
 .jsk-single__article .wrap{--ink:#141414;--muted:#585450;--accent:#9A4A1E;--rule:rgba(20,20,20,.16);max-width:none;width:100%;margin:0;padding:0 0 2em;font-family:var(--body);color:var(--ink);font-size:1.05rem;line-height:1.72}
 .jsk-single__article .wrap .kicker,.jsk-single__article .wrap .meta{font-family:var(--mono);color:var(--muted)}
 .jsk-single__article .wrap h1{font-family:var(--display);letter-spacing:-.03em}
