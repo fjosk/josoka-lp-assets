@@ -1,6 +1,3 @@
-body{background:#F4F1EA!important;overflow-x:clip}
-body .wp-block-template-part,body .jsk-hud{display:none!important}
-body .wp-site-blocks,body main,body .entry-content,body .wp-block-post-content{padding:0!important;margin:0!important;max-width:none!important;width:100%!important}
 .lp-product-page{background:var(--paper);min-height:100vh;display:flex;flex-direction:column}
 .lp-product-page main{flex:1;display:flex;align-items:center;justify-content:center;width:100%}
 .lp-product-hero{width:100%;padding:clamp(4rem,12vw,8rem) 0;text-align:center}

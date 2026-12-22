@@ -1,25 +1,33 @@
 # Josoka LP assets
 
-Shared, per-page assets for the Josoka playground static pages (landing, Work).
+Shared, per-page assets for the Josoka playground static pages.
 
-- `core.css` / `core.js`: shared tokens, base, nav, buttons, footer, progress bar, section rail, reveal observer, CTA visibility, shared loader, and shared month/date helpers (`LP.monthLabel`, `LP.shiftMonth`, `LP.fetchAllDates`, `LP.bindMonthsToggle`).
+- `core.css` / `core.js`: shared tokens, base, nav, buttons, footer, progress bar, section rail, reveal observer, CTA visibility, shared loader, REST config (`window.LP_CONFIG`), and month/date helpers (`LP.monthKeys`, `LP.monthRange`, `LP.monthLabel`, `LP.fetchAllDates`, `LP.bindMonthsToggle`).
 - `home.css` / `home.js`: landing-page-only layout, proof chart, parallax, cascade, live blog stats (WP REST). No loader code.
 - `work.css`: Work-page-only layout.
-- `rail.css`: shared monthly archive rail styles for Blog, Notes, and single post.
+- `archive.css` / `archive.js`: archive page layout, card grid, month filtering, lazy paging.
+- `single.css` / `single.js`: single post layout, monthly rail, log meta/callout.
+- `prose.css`: shared prose layout for Contact and Tip (title, lede, body, method rows).
+- `product.css`: product placeholder page.
+- `rail.css`: shared monthly archive rail styles for Blog, Notes, and single post (one `jsk-month-rail` class, shared button/link styles).
 - `anim-idle.webp`, `anim-wave.webp`: Bara frames copied from josoka.com.
 - `josoka-mascot.png`, `josoka-favicon.png`: flame silhouette copied from josoka.com.
 
-Shared HTML fragments live in `components/`: head, progress, loader, nav, cta, footer, scripts, archive_rail, archive_count, archive_skeleton, archive_status. `templates/*.html` reference them as `{{>name}}`; `build_pages.py` expands includes, per-page values, and replaces `__V__` with `VERSION` plus `__LP_BASE__` with the CDN base. The single-post template is built from `templates/single.html` using the same `{{>nav}}` and `{{>footer}}` components. Build: `python build_pages.py <asset-base-url> <outdir>`. Deploy everything with `python deploy.py all` (or name targets: `landing work blog notes product contact tip single`).
+Shared HTML fragments live in `components/`: head, progress, loader, nav, cta, footer, scripts, ticks, archive_rail, archive_count, archive_skeleton, archive_status. `templates/*.html` reference them as `{{>name}}`; `build_pages.py` expands includes, per-page values, and replaces `__SITE__` with the site subdirectory, `__V__` with `VERSION`, and `__LP_BASE__` with the CDN base.
+
+Layout templates are shared across locales: `archive.html` (Blog/Notes), `prose.html` (Contact/Tip), `product.html`, plus `landing.html` and `work.html` per locale under `templates/id/`. Localized prose copy lives in `copy/` and is injected into `prose.html`; archive and product copy is configured in `PAGES` / `ARCHIVE_COPY` in `build_pages.py`. The single-post template is built from `templates/single.html` using the same `{{>nav}}` and `{{>footer}}` components.
+
+Build: `python build_pages.py <asset-base-url> <outdir>`. Deploy everything with `python deploy.py all` (or name targets: `landing work blog notes product contact tip id id-work id-blog id-notes id-product id-contact id-tip single`).
 
 ## Rule for every new static page
 
-1. **All pages reference all shared modules, not standalone copies.** Every template must include every shared component: `{{>head}}`, `{{>progress}}`, `{{>loader}}`, `{{>nav}}`, `{{>cta}}`, `{{>footer}}`, `{{>scripts}}`. Page templates hold only page-specific content and section rail; never duplicate header, nav, loader, CTA, footer, scripts, or their CSS/JS into a page file. Editing `components/*`, `core.css`, or `core.js` updates every static page. The build fails if any required include is missing or inline loader markup is present.
-2. **Direct URL must work.** Loader is fixed and self-contained because a visitor can open `/portfolio/` or any static page directly without passing through landing. It preloads images from every template (auto-generated `window.LP_PRELOAD` in `head`), `anim-wave.webp`, fonts, and any preloaded stylesheet before closing. Never hardcode page image lists; register the new page in `build_pages.py` (`PAGE_VARS`) so it gets the same manifest.
+1. **All pages reference all shared modules, not standalone copies.** Every template must include every shared component: `{{>head}}`, `{{>progress}}`, `{{>loader}}`, `{{>nav}}`, `{{>footer}}`, `{{>scripts}}` (plus `{{>cta}}` on pages that show the CTA). Page templates hold only page-specific content and section rail; never duplicate header, nav, loader, CTA, footer, scripts, or their CSS/JS into a page file. Editing `components/*`, `core.css`, or `core.js` updates every static page. The build fails if any required include is missing or inline loader markup is present.
+2. **Direct URL must work.** Loader is fixed and self-contained because a visitor can open `/portfolio/` or any static page directly without passing through landing. It preloads images from every template (auto-generated `window.LP_PRELOAD` in `head`), `anim-wave.webp`, fonts, and any preloaded stylesheet before closing. Never hardcode page image lists; register the new page in `build_pages.py` (`PAGES`) so it gets the same manifest.
 3. **Animation parity desktop/mobile.** Same reveal type, duration, delay, and transforms at every breakpoint. Do not disable `transform` or replace slides with fades in mobile media queries. For horizontal slides use `overflow-x:clip` on the sliding container instead. Responsive layout changes (stacked grids, rotated connectors) are allowed; suppress only under `prefers-reduced-motion`.
 4. **Brand assets stay taken from josoka.com.** Use `josoka-mascot.png`, `josoka-favicon.png`, `anim-idle.webp`, `anim-wave.webp`; do not redraw Bara or the flame silhouette.
 5. **Page module only.** Each page loads core plus its own css/js pair (`page_css`, `page_script`); never add a site-wide page bundle. Shared behavior belongs in core/components.
-6. **Ship gate.** Run sloplint on the built page (`0 FAIL, 0 REFLEX, 0 WARN`), verify the page on desktop and mobile, and test direct URL entry with a cache buster.
+6. **Ship gate.** Run sloplint on the built page (`0 FAIL, 0 REFLEX, 0 WARN`) when available, verify the page on desktop and mobile, and test direct URL entry with a cache buster.
 
 ## Indonesian version
 
-`/id/` pages (Home, Work, Blog, Notes, Product, Contact, Tip) live in `templates/id/`. Nav and footer language switch is generated by the shared components (`lang_href`, `lang_label`, `data-lang`). Archive UI reads `data-lang="id"` from the root and uses Indonesian month names and labels. Blog and Notes post bodies stay English.
+`/id/` pages use the same shared templates for archive, prose, and product pages; landing and Work copy remains in `templates/id/`. Nav and footer language switch is generated by the shared components (`lang_href`, `lang_label`, `data-lang`). Archive UI reads `data-lang="id"` from the root and uses Indonesian month names and labels. Blog and Notes post bodies stay English.

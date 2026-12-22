@@ -1,15 +1,9 @@
-/* Hallmark v2.0.0 - Josoka playground work - editorial blueprint - genre editorial - nav masthead - footer colophon */
-body.page-id-75 .wp-block-template-part{display:none!important}
-body.page-id-75 .wp-site-blocks,body.page-id-75 main,body.page-id-75 .entry-content,body.page-id-75 .wp-block-post-content{padding:0!important;margin:0!important;max-width:none!important;width:100%!important}
 /* Josoka Work page styles */
-body.page-id-75{background:var(--paper)!important}
-.lp-nav__links a[aria-current="page"]{border-color:var(--ink)}
 .lp-work-hero{padding:clamp(2rem,4vw,3rem) 0;min-height:calc(100svh - 76px);display:flex;flex-direction:column;justify-content:center}
 .lp-work-hero__grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(2rem,6vw,5.5rem);align-items:center}
 .lp-work-hero__copy{min-width:0}
 .lp-work-hero__visual{display:flex;justify-content:flex-end}
 .lp-work-hero .lp-h1{max-width:none;font-size:clamp(2.5rem,4.3vw,3.9rem)}
-.lp-work-hero__sub{margin:1.6rem 0 0;font-size:clamp(1.05rem,1.4vw,1.18rem);line-height:1.6;color:var(--muted);max-width:46ch;text-wrap:pretty}
 .lp-work-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.8rem}
 .lp-services{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-top:0;border-bottom:0}
 .lp-service{display:grid;grid-template-columns:auto minmax(0,.75fr) minmax(0,1.25fr);grid-template-areas:"num title body" "num title fine";column-gap:clamp(1.4rem,3vw,2.4rem);row-gap:.7rem;align-content:center;padding:clamp(1rem,1.8vw,1.35rem) 0;border-top:0;min-height:clamp(240px,32vh,300px);overflow-x:clip}

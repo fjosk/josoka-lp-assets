@@ -35,16 +35,11 @@
     }
     return n;
   }
-  function wpRoot(){
-    var apiLink=document.querySelector('link[rel="https://api.w.org/"]');
-    var rest=apiLink?apiLink.href:(location.origin+'/wp-json/');
-    return rest.charAt(rest.length-1)==='/'?rest:rest+'/';
-  }
   function loadOps(){
     if(!opsStats || !window.fetch) return;
-    var rest=wpRoot();
+    var rest=LP.rest;
     function getPosts(page,acc){
-      var u=rest+'wp/v2/posts?per_page=100&page='+page+'&_fields=id,date,yoast_head_json.schema';
+      var u=rest+'/posts?per_page=100&page='+page+'&_fields=id,date,yoast_head_json.schema';
       return fetch(u).then(function(r){
         if(!r.ok) throw new Error('ops');
         var total=parseInt(r.headers.get('X-WP-Total')||'0',10); if(total) acc.total=total;
@@ -105,12 +100,12 @@ var proofData=[{w:127.8,s:23.8,sl:3.0},{w:126.8,s:33.7,sl:5.3},{w:128.5,s:43.9,s
   }
   function loadHealthStats(){
     if(!window.fetch) return;
-    var rest=wpRoot();
-    fetch(rest+'wp/v2/categories?slug=health-log&_fields=id,count')
+    var rest=LP.rest;
+    fetch(rest+'/categories?slug=health-log&_fields=id,count')
       .then(function(r){ if(!r.ok) throw new Error('cat'); return r.json(); })
       .then(function(cats){
         if(!cats || !cats.length) return;
-        return fetch(rest+'wp/v2/posts?categories='+encodeURIComponent(cats[0].id)+'&per_page=1&_fields=id,date,content')
+        return fetch(rest+'/posts?categories='+encodeURIComponent(cats[0].id)+'&per_page=1&_fields=id,date,content')
           .then(function(r){ if(!r.ok) throw new Error('post'); return r.json(); })
           .then(function(posts){ return {cats:cats,posts:posts}; });
       })

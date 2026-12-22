@@ -25,7 +25,7 @@ PAGES = {
     "id-contact": {"id": 3965, "template": "page-no-title", "publish": True},
     "id-tip": {"id": 3966, "template": "page-no-title", "publish": True},
 }
-SINGLE_PATH = "/templates/twentytwentyfive//single"
+SINGLE_PATH = "/templates/twentytwentyfive/single"
 
 
 def load_env():

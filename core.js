@@ -1,12 +1,20 @@
 (function(){
   'use strict';
   var root=document.querySelector('.jsk-lp'); if(!root) return;
+  var cfg=window.LP_CONFIG||{};
+  var site=String(cfg.site||'/website_d32ed8a1').replace(/\/$/,'');
+  var version=String(cfg.version||'');
+  var rest=site+'/wp-json/wp/v2';
   var lang=root.getAttribute('data-lang')==='id'?'id':'en';
   var reduce=false; try{ reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
   function clamp01(v){ return Math.min(1,Math.max(0,v)); }
   function wholeVisible(el){
     var r=el.getBoundingClientRect(); var vh=window.innerHeight||1;
     if(r.bottom>vh) return false; if(r.top>=0) return true; return r.height>vh;
+  }
+  function withVersion(url){
+    url=String(url||''); if(!url||!version) return url;
+    return url+(url.indexOf('?')>-1?'&':'?')+'v='+encodeURIComponent(version);
   }
   var scrollFns=[]; var ticking=false; var lastY=window.scrollY||0; var up=false;
   function onScroll(fn){ if(typeof fn==='function') scrollFns.push(fn); }
@@ -35,8 +43,10 @@
   } else {
     onScroll(toggleReveals);
   }
-  var railLinks=Array.prototype.slice.call(root.querySelectorAll('.lp-rail a'));
-  var sections=railLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  var railLinks=Array.prototype.slice.call(root.querySelectorAll('.lp-rail a')).filter(function(a){
+    var href=a.getAttribute('href')||''; return href.charAt(0)==='#';
+  });
+  var sections=railLinks.map(function(a){ return document.getElementById((a.getAttribute('href')||'').slice(1)); }).filter(Boolean);
   if('IntersectionObserver' in window && sections.length){
     var railIO=new IntersectionObserver(function(entries){
       entries.forEach(function(e){
@@ -65,7 +75,7 @@
   function makeCard(post){
     var title=decodeHtml(post&&post.title&&post.title.rendered||'');
     var ex=decodeHtml(post&&post.excerpt&&post.excerpt.rendered||'').replace(/\s*\[…\]\s*$/,'').trim();
-    var url=post&&post.link||''; if(url) url+=(url.indexOf('?')>-1?'&':'?')+'v=28';
+    var url=withVersion(post&&post.link||'');
     var date=post&&post.date||'';
     var media=(post&&post._embedded&&post._embedded['wp:featuredmedia']&&post._embedded['wp:featuredmedia'][0])||{};
     var sizes=(media.media_details&&media.media_details.sizes)||{};
@@ -77,7 +87,7 @@
     art.className='wp-block-group jsk-post-card';
     var htm='';
     if(img) htm+='<figure class="jsk-post-thumb"><a href="'+escHtml(url)+'"><img loading="lazy" width="'+w+'" height="'+h+'" src="'+escHtml(img)+'" alt="'+escHtml(alt)+'"></a></figure>';
-    htm+='<div class="jsk-post-date"><time datetime="'+escHtml(date.slice(0,10))+'"'+' >'+escHtml(fmtDate(date))+'</time></div>';
+    htm+='<div class="jsk-post-date"><time datetime="'+escHtml(date.slice(0,10))+'">'+escHtml(fmtDate(date))+'</time></div>';
     htm+='<h2 class="jsk-post-title"><a href="'+escHtml(url)+'">'+escHtml(title)+'</a></h2>';
     htm+='<div class="jsk-post-excerpt"><p class="wp-block-post-excerpt__excerpt">'+escHtml(ex)+'</p><p class="wp-block-post-excerpt__more-text"><a class="wp-block-post-excerpt__more-link" href="'+escHtml(url)+'">Read more &rarr;</a></p></div>';
     art.innerHTML=htm;
@@ -85,7 +95,7 @@
   }
   function loadExcerpts(){
     var box=root.querySelector('[data-excerpts]'); if(!box||!window.fetch) return;
-    fetch('/website_d32ed8a1/wp-json/wp/v2/posts?per_page=6&_embed=wp:featuredmedia&_fields=id,date,link,title,excerpt,featured_media,_links,_embedded',{credentials:'same-origin'}).then(function(r){
+    fetch(rest+'/posts?per_page=6&_embed=wp:featuredmedia&_fields=id,date,link,title,excerpt,featured_media,_links,_embedded',{credentials:'same-origin'}).then(function(r){
       if(!r.ok) throw new Error('posts fetch failed');
       return r.json();
     }).then(function(posts){
@@ -158,16 +168,29 @@
       });
     });
   } else { finishLoader(); }
-  var LP={root:root,reduce:reduce,clamp01:clamp01,wholeVisible:wholeVisible,onScroll:onScroll,refresh:runScroll,onLoaderDone:onLoaderDone,card:makeCard};
-  LP.lang=lang;
-  LP.monthNames=lang==='id'?['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember']:['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+  var LP={
+    root:root, site:site, rest:rest, version:version, lang:lang, reduce:reduce,
+    clamp01:clamp01, wholeVisible:wholeVisible, onScroll:onScroll, refresh:runScroll,
+    onLoaderDone:onLoaderDone, card:makeCard, withVersion:withVersion,
+    monthNames:lang==='id'?['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember']:['January','February','March','April','May','June','July','August','September','October','November','December'],
+  };
   LP.pad=function(n){ return n<10?'0'+n:String(n); };
-  LP.shiftMonth=function(key,delta){ var p=key.split('-'); var d=new Date(Date.UTC(parseInt(p[0],10),parseInt(p[1],10)-1+delta,1)); return d.toISOString().slice(0,7); };
   LP.monthLabel=function(key){ var p=key.split('-'); return LP.monthNames[parseInt(p[1],10)-1]+' '+p[0]; };
-  LP.fetchAllDates=function(api,catId){
+  LP.monthKeys=function(posts){
+    var seen={}, keys=[];
+    (posts||[]).forEach(function(p){ var k=String(p.date||'').slice(0,7); if(k&&!seen[k]){ seen[k]=1; keys.push(k); } });
+    return keys.sort().reverse();
+  };
+  LP.monthRange=function(key){
+    var p=key.split('-'), y=parseInt(p[0],10), m=parseInt(p[1],10);
+    var ny=y, nm=m+1; if(nm>12){ nm=1; ny++; }
+    return {after:y+'-'+LP.pad(m)+'-01T00:00:00', before:ny+'-'+LP.pad(nm)+'-01T00:00:00'};
+  };
+  LP.fetchAllDates=function(catId){
     var acc=[];
     function step(n){
-      return fetch(api+'/posts?categories='+catId+'&per_page=100&page='+n+'&_fields=date',{credentials:'same-origin'}).then(function(r){
+      return fetch(rest+'/posts?categories='+catId+'&per_page=100&page='+n+'&_fields=date',{credentials:'same-origin'}).then(function(r){
         if(!r.ok) throw new Error('dates fetch failed');
         var tp=parseInt(r.headers.get('X-WP-TotalPages')||'1',10)||1;
         return r.json().then(function(posts){ acc=acc.concat(posts||[]); return n<tp?step(n+1):acc; });
