@@ -17,7 +17,7 @@ Shared HTML fragments live in `components/`: head, progress, loader, nav, cta, f
 
 Layout templates are shared across locales: `archive.html` (Blog/Notes), `prose.html` (Contact/Tip/About/Privacy Policy), `product.html`, plus `landing.html` and `work.html` per locale under `templates/id/`. Localized prose copy lives in `copy/` and is injected into `prose.html`; archive and product copy is configured in `PAGES` / `ARCHIVE_COPY` in `build_pages.py`. The single-post template is built from `templates/single.html` using the same `{{>nav}}` and `{{>footer}}` components.
 
-Build: `python build_pages.py <asset-base-url> <outdir>`. Deploy everything with `python deploy.py all` (or name targets: `landing work blog notes product contact tip about privacy-policy id id-work id-blog id-notes id-product id-contact id-tip single`).
+Build: `python build_pages.py <asset-base-url> <outdir>`. Deploy everything with `python deploy.py all` (or name targets: `landing work blog notes product contact tip about privacy-policy id id-work id-blog id-notes id-product id-contact id-tip id-about id-privacy-policy single`).
 
 ## Rule for every new static page
 
@@ -26,7 +26,8 @@ Build: `python build_pages.py <asset-base-url> <outdir>`. Deploy everything with
 3. **Animation parity desktop/mobile.** Same reveal type, duration, delay, and transforms at every breakpoint. Do not disable `transform` or replace slides with fades in mobile media queries. For horizontal slides use `overflow-x:clip` on the sliding container instead. Responsive layout changes (stacked grids, rotated connectors) are allowed; suppress only under `prefers-reduced-motion`.
 4. **Brand assets stay taken from josoka.com.** Use `josoka-mascot.png`, `josoka-favicon.png`, `anim-idle.webp`, `anim-wave.webp`; do not redraw Bara or the flame silhouette.
 5. **Page module only.** Each page loads core plus its own css/js pair (`page_css`, `page_script`); never add a site-wide page bundle. Shared behavior belongs in core/components.
-6. **Ship gate.** Run sloplint on the built page (`0 FAIL, 0 REFLEX, 0 WARN`) when available, verify the page on desktop and mobile, and test direct URL entry with a cache buster.
+6. **Every page has an ID mirror.** Any new page must ship with its Indonesian counterpart at `/id/...`, written in Bahasa Indonesia, registered as a pair in `PAGES`, `ROUTE`, and `COUNTERPART`. `build_pages.py` fails if a page has no counterpart, loses the reverse mapping, or uses the same language. Language switch must point to the exact mirror.
+7. **Ship gate.** Run sloplint on the built page (`0 FAIL, 0 REFLEX, 0 WARN`) when available, verify the page on desktop and mobile, and test direct URL entry with a cache buster.
 
 ## Indonesian version
 

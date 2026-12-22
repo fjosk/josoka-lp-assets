@@ -44,6 +44,8 @@ PAGES = {
                    "product": ("Produk", 'Nantikan <span data-accent>kabar.</span>')},
     "id-contact": {"template": "prose", "css": "prose.css", "lang": "id", "copy": "copy/contact-id.html"},
     "id-tip": {"template": "prose", "css": "prose.css", "lang": "id", "copy": "copy/tip-id.html"},
+    "id-about": {"template": "prose", "css": "prose.css", "lang": "id", "copy": "copy/about-id.html"},
+    "id-privacy-policy": {"template": "prose", "css": "prose.css", "lang": "id", "copy": "copy/privacy-policy-id.html"},
 }
 
 ARCHIVE_COPY = {
@@ -60,6 +62,7 @@ ARCHIVE_COPY = {
 COUNTERPART = {
     "landing": "id", "work": "id-work", "blog": "id-blog", "notes": "id-notes",
     "product": "id-product", "contact": "id-contact", "tip": "id-tip",
+    "about": "id-about", "privacy-policy": "id-privacy-policy",
 }
 COUNTERPART.update({v: k for k, v in list(COUNTERPART.items())})
 
@@ -70,6 +73,7 @@ ROUTE = {
     "id": "/id/", "id-work": "/id/work/", "id-blog": "/id/blog/",
     "id-notes": "/id/note/", "id-product": "/id/product/",
     "id-contact": "/id/contact/", "id-tip": "/id/tip/",
+    "id-about": "/id/about/", "id-privacy-policy": "/id/privacy-policy/",
 }
 
 LANG = {
@@ -106,6 +110,22 @@ def preload_script(template):
     )
 
 
+def validate_counterparts():
+    for key, cfg in PAGES.items():
+        other = COUNTERPART.get(key)
+        if not other or other not in PAGES:
+            raise SystemExit(f"{key}: missing ID/EN counterpart; add the mirror page to PAGES, ROUTE and COUNTERPART")
+        if PAGES[other]["lang"] == cfg["lang"]:
+            raise SystemExit(f"{key}: counterpart {other} must use the other language")
+        if COUNTERPART.get(other) != key:
+            raise SystemExit(f"{key}: counterpart mapping is not bidirectional with {other}")
+        if key not in ROUTE or other not in ROUTE:
+            raise SystemExit(f"{key}: missing ROUTE entry for page or counterpart")
+    extra = set(COUNTERPART) - set(PAGES)
+    if extra:
+        raise SystemExit("COUNTERPART has unknown page keys: " + ", ".join(sorted(extra)))
+
+
 def route_vars(key, lang):
     words = LANG[lang]
     prefix = SITE + ("/id" if lang == "id" else "")
@@ -137,7 +157,7 @@ def page_vars(key):
     cfg = PAGES[key]
     template = cfg["template"]
     lang = cfg["lang"]
-    other = COUNTERPART.get(key, "id")
+    other = COUNTERPART[key]
     other_lang = "id" if lang == "en" else "en"
     variables = route_vars(key, lang)
     heading, cta_label = cfg.get("cta", ("", ""))
@@ -185,6 +205,7 @@ def render(source, variables, required):
     return html
 
 
+validate_counterparts()
 for key in PAGES:
     template, variables = page_vars(key)
     html = render(ROOT / "templates" / f"{template}.html", variables, REQUIRED_STATIC)

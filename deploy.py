@@ -26,6 +26,8 @@ PAGES = {
     "id-product": {"id": 3964, "template": "page-no-title", "publish": True},
     "id-contact": {"id": 3965, "template": "page-no-title", "publish": True},
     "id-tip": {"id": 3966, "template": "page-no-title", "publish": True},
+    "id-about": {"id": 4343, "template": "page-no-title", "publish": True},
+    "id-privacy-policy": {"id": 4344, "template": "page-no-title", "publish": True},
 }
 SINGLE_PATH = "/templates/twentytwentyfive/single"
 
