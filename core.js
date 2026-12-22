@@ -69,10 +69,11 @@
 
   function escHtml(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function decodeHtml(s){ var d=document.createElement('div'); d.innerHTML=s||''; return (d.textContent||'').replace(/\s+/g,' ').trim(); }
+  var shortMonths=lang==='id'?['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des']:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var moreLabel=lang==='id'?'Baca selengkapnya':'Read more';
   function fmtDate(iso){
     var d=String(iso||'').slice(0,10).split('-'); if(d.length!==3) return '';
-    var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    return m[parseInt(d[1],10)-1]+' '+parseInt(d[2],10)+', '+d[0];
+    return shortMonths[parseInt(d[1],10)-1]+' '+parseInt(d[2],10)+', '+d[0];
   }
   function makeCard(post){
     var title=decodeHtml(post&&post.title&&post.title.rendered||'');
@@ -91,7 +92,7 @@
     if(img) htm+='<figure class="jsk-post-thumb"><a href="'+escHtml(url)+'"><img loading="lazy" width="'+w+'" height="'+h+'" src="'+escHtml(img)+'" alt="'+escHtml(alt)+'"></a></figure>';
     htm+='<div class="jsk-post-date"><time datetime="'+escHtml(date.slice(0,10))+'">'+escHtml(fmtDate(date))+'</time></div>';
     htm+='<h2 class="jsk-post-title"><a href="'+escHtml(url)+'">'+escHtml(title)+'</a></h2>';
-    htm+='<div class="jsk-post-excerpt"><p class="wp-block-post-excerpt__excerpt">'+escHtml(ex)+'</p><p class="wp-block-post-excerpt__more-text"><a class="wp-block-post-excerpt__more-link" href="'+escHtml(url)+'">Read more &rarr;</a></p></div>';
+    htm+='<div class="jsk-post-excerpt"><p class="wp-block-post-excerpt__excerpt">'+escHtml(ex)+'</p><p class="wp-block-post-excerpt__more-text"><a class="wp-block-post-excerpt__more-link" href="'+escHtml(url)+'">'+moreLabel+' &rarr;</a></p></div>';
     art.innerHTML=htm;
     return art;
   }

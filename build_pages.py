@@ -32,6 +32,8 @@ PAGES = {
                 "product": ("Product", 'Stay <span data-accent>tuned.</span>')},
     "contact": {"template": "prose", "css": "prose.css", "lang": "en", "copy": "copy/contact-en.html"},
     "tip": {"template": "prose", "css": "prose.css", "lang": "en", "copy": "copy/tip-en.html"},
+    "about": {"template": "prose", "css": "prose.css", "lang": "en", "copy": "copy/about-en.html"},
+    "privacy-policy": {"template": "prose", "css": "prose.css", "lang": "en", "copy": "copy/privacy-policy-en.html"},
     "id": {"template": "id/landing", "css": "home.css", "js": "home.js", "lang": "id",
            "cta": ('Masih bergantung pada <span data-accent>operasi manual?</span>', "Kirim brief")},
     "id-work": {"template": "id/work", "css": "work.css", "lang": "id",
@@ -64,6 +66,7 @@ COUNTERPART.update({v: k for k, v in list(COUNTERPART.items())})
 ROUTE = {
     "landing": "/", "work": "/work/", "blog": "/blog/", "notes": "/note/",
     "product": "/product/", "contact": "/contact/", "tip": "/tip/",
+    "about": "/about/", "privacy-policy": "/privacy-policy/",
     "id": "/id/", "id-work": "/id/work/", "id-blog": "/id/blog/",
     "id-notes": "/id/note/", "id-product": "/id/product/",
     "id-contact": "/id/contact/", "id-tip": "/id/tip/",
@@ -134,7 +137,7 @@ def page_vars(key):
     cfg = PAGES[key]
     template = cfg["template"]
     lang = cfg["lang"]
-    other = COUNTERPART[key]
+    other = COUNTERPART.get(key, "id")
     other_lang = "id" if lang == "en" else "en"
     variables = route_vars(key, lang)
     heading, cta_label = cfg.get("cta", ("", ""))
@@ -151,7 +154,7 @@ def page_vars(key):
         "cta_heading": heading, "cta_label": cta_label,
         "lang_href": SITE + ROUTE[other] + "?v=__V__",
         "lang_hreflang": other_lang, "lang_code": "id" if other_lang == "id" else "en",
-        "lang_label": LANG[lang]["switch"], "lang_aria": LANG[other_lang]["lang_aria"],
+        "lang_label": LANG[lang]["switch"], "lang_aria": LANG[lang]["lang_aria"],
     })
     if key in ARCHIVE_COPY:
         variables["archive_title"], variables["archive_subtitle"], variables["archive_category"] = ARCHIVE_COPY[key]
@@ -191,7 +194,7 @@ single_vars = route_vars("blog", "en")
 single_vars.update({"work_current": "", "blog_current": "", "notes_current": "", "product_current": ""})
 single_vars.update({
     "lang_href": SITE + "/id/blog/?v=__V__", "lang_hreflang": "id",
-    "lang_code": "id", "lang_label": "ID", "lang_aria": LANG["id"]["lang_aria"],
+    "lang_code": "id", "lang_label": "ID", "lang_aria": LANG["en"]["lang_aria"],
 })
 html = render(ROOT / "templates/single.html", single_vars, ("nav", "footer"))
 (OUT / "single.html").write_text(html)

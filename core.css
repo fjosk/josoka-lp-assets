@@ -27,6 +27,8 @@ body:has(.jsk-lp) .wp-site-blocks,body:has(.jsk-lp) main,body:has(.jsk-lp) .entr
 .lp-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;font-family:var(--body);font-size:.9rem;font-weight:600;line-height:1;letter-spacing:0;text-transform:none;padding:0 1.1rem;border:1px solid var(--accent);background:var(--accent);color:var(--paper)!important;border-radius:0;white-space:nowrap;cursor:pointer;transition:background-color .16s ease,color .16s ease,border-color .16s ease}
 .lp-btn:hover,.lp-btn:focus-visible{background:var(--ink);color:var(--paper)!important;border-color:var(--ink)}
 .lp-btn:active{background:var(--ink);color:var(--paper)!important;border-color:var(--ink)}
+.lp-btn--ghost,.jsk-lp a.lp-btn--ghost,.jsk-lp a.lp-btn--ghost:link,.jsk-lp a.lp-btn--ghost:visited{background:transparent;color:var(--ink)!important;border-color:var(--ink)}
+.lp-btn--ghost:hover,.lp-btn--ghost:focus-visible,.lp-btn--ghost:active,.jsk-lp a.lp-btn--ghost:hover,.jsk-lp a.lp-btn--ghost:focus-visible,.jsk-lp a.lp-btn--ghost:active{background:var(--ink);color:var(--paper)!important;border-color:var(--ink)}
 .jsk-lp .lp-btn:hover,.jsk-lp .lp-btn:focus-visible,.jsk-lp .lp-btn:active{text-shadow:none!important;box-shadow:none!important}
 .lp-section{padding:clamp(3.6rem,6.5vw,5.6rem) 0;border-top:1px solid var(--line)}
 .jsk-lp section[id]{scroll-margin-top:84px}
